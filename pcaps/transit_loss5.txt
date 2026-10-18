@@ -1,0 +1,33 @@
+# tshark -r pcaps/transit_loss5.pcapng -Y tcp.analysis.retransmission
+# TCP packets 48244, retransmissions 1504 (3.12% of packets); TCP payload bytes 68997742, retransmitted 2403394 (3.48%)
+# first 30 retransmissions:
+   80   3.543984   10.0.3.101 → 10.0.1.20    TCP 75 [TCP Retransmission] 46226 → 6881 [PSH, ACK] Seq=94 Ack=94 Win=42496 Len=9 TSval=3329255331 TSecr=2532016761
+  114   3.692363   10.0.3.102 → 10.0.1.103   TCP 75 [TCP Retransmission] 52758 → 6881 [PSH, ACK] Seq=94 Ack=103 Win=42496 Len=9 TSval=3688353979 TSecr=4279285750
+  293   3.963835   10.0.1.101 → 10.0.3.102   TCP 2962 [TCP Retransmission] 6881 → 42982 [PSH, ACK] Seq=11687 Ack=103 Win=43520 Len=2896 TSval=204648337 TSecr=2153810021
+  297   3.966701    10.0.1.20 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+  302   3.971103   10.0.1.103 → 10.0.3.102   TCP 1514 [TCP Retransmission] 6881 → 52758 [ACK] Seq=24719 Ack=103 Win=43520 Len=1448 TSval=4279286233 TSecr=3688354214
+  395   4.111993   10.0.3.101 → 10.0.2.101   TCP 75 [TCP Retransmission] 49486 → 6881 [PSH, ACK] Seq=94 Ack=103 Win=42496 Len=9 TSval=1233753574 TSecr=2635513571
+  396   4.112542   10.0.1.103 → 10.0.3.102   TCP 1514 [TCP Retransmission] 6881 → 52758 [ACK] Seq=37751 Ack=103 Win=43520 Len=1448 TSval=4279286372 TSecr=3688354353
+  405   4.125005   10.0.1.103 → 10.0.3.102   TCP 1514 [TCP Retransmission] 6881 → 52758 [ACK] Seq=39199 Ack=103 Win=43520 Len=1448 TSval=4279286385 TSecr=3688354365
+  511   4.332841   10.0.1.102 → 10.0.3.102   BitTorrent 2962 [TCP Fast Retransmission] Continuation data  
+  632   4.502357   10.0.1.102 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+  669   4.541715   10.0.1.102 → 10.0.3.102   BitTorrent 2962 [TCP Fast Retransmission] Continuation data  
+  726   4.613252    10.0.1.20 → 10.0.3.101   TCP 1514 [TCP Retransmission] 6881 → 46226 [ACK] Seq=224534 Ack=103 Win=43520 Len=1448 TSval=2532018077 TSecr=3329255903
+  865   4.800167   10.0.1.102 → 10.0.3.102   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+  898   4.841722   10.0.2.101 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+  901   4.844166   10.0.2.101 → 10.0.3.101   TCP 1514 [TCP Retransmission] 6881 → 49486 [ACK] Seq=182551 Ack=112 Win=43520 Len=1448 TSval=2635514512 TSecr=1233754250
+  966   4.944773   10.0.1.102 → 10.0.3.102   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+  981   4.964173   10.0.1.102 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+ 1000   4.989491   10.0.1.102 → 10.0.3.101   TCP 1514 [TCP Retransmission] 6881 → 58426 [ACK] Seq=179655 Ack=112 Win=43520 Len=1448 TSval=2132867394 TSecr=662537784
+ 1037   5.044092   10.0.1.102 → 10.0.3.102   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+ 1069   5.082925   10.0.1.103 → 10.0.3.102   TCP 2962 [TCP Retransmission] 6881 → 52758 [PSH, ACK] Seq=78295 Ack=103 Win=43520 Len=2896 TSval=4279287344 TSecr=3688355325
+ 1136   5.170009    10.0.1.20 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+ 1160   5.190457   10.0.1.102 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+ 1162   5.190849   10.0.1.102 → 10.0.3.101   TCP 2962 [TCP Retransmission] 6881 → 58426 [PSH, ACK] Seq=218751 Ack=112 Win=43520 Len=2896 TSval=2132867595 TSecr=662538000
+ 1230   5.258782   10.0.1.102 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+ 1237   5.268727   10.0.1.101 → 10.0.3.101   BitTorrent 2962 [TCP Fast Retransmission] Continuation data  
+ 1246   5.279349   10.0.1.102 → 10.0.3.101   TCP 1514 [TCP Retransmission] 6881 → 58426 [ACK] Seq=234679 Ack=112 Win=43520 Len=1448 TSval=2132867681 TSecr=662538106
+ 1287   5.321605   10.0.1.102 → 10.0.3.101   BitTorrent 1514 [TCP Fast Retransmission] Continuation data  
+ 1300   5.339557   10.0.1.102 → 10.0.3.102   BitTorrent 2962 [TCP Fast Retransmission] Continuation data  
+ 1353   5.395441   10.0.1.102 → 10.0.3.102   BitTorrent 2962 [TCP Fast Retransmission] Continuation data  
+ 1364   5.413264   10.0.1.101 → 10.0.3.101   TCP 2962 [TCP Retransmission] 6881 → 45986 [PSH, ACK] Seq=246263 Ack=112 Win=43520 Len=2896 TSval=2853549085 TSecr=857730144
