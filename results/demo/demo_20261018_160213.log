@@ -1,0 +1,1382 @@
+P2P swarm live demo 20261018_160213  (transcript /mnt/c/Users/SMawahidH/Downloads/CN_Project/p2p-swarm/results/demo/demo_20261018_160213.log)
+load average 0.91 0.39 0.15 on 12 CPUs
+
+==============================================================================
+ STEP 1/8  Build the topology and show routing evidence
+==============================================================================
+  2 routers, 3 LANs, tbf caps (leecher up 5 / down 100, seed up 20 Mbit/s),
+  transit r1-eth2 <-> r2-eth1 netem rate 100mbit, no delay, no loss.
+  All 16 leecher hosts are created; the 8 active leechers are p1 p6 p12 p2 p7 p13 p3 p8,
+  p14 hosts the corrupt peer in step 5, the rest stay idle.
+
+node     lan  ip           gateway    tbf up/down Mbit/s
+tracker  A    10.0.1.10    10.0.1.1   100/100
+seed     A    10.0.1.20    10.0.1.1   20/100
+p1       A    10.0.1.101   10.0.1.1   5/100
+p6       B    10.0.2.101   10.0.2.1   5/100
+p12      C    10.0.3.101   10.0.3.1   5/100
+p2       A    10.0.1.102   10.0.1.1   5/100
+p7       B    10.0.2.102   10.0.2.1   5/100
+p13      C    10.0.3.102   10.0.3.1   5/100
+p3       A    10.0.1.103   10.0.1.1   5/100
+p8       B    10.0.2.103   10.0.2.1   5/100
+p14      C    10.0.3.103   10.0.3.1   5/100
+p4       A    10.0.1.104   10.0.1.1   5/100
+p9       B    10.0.2.104   10.0.2.1   5/100
+p15      C    10.0.3.104   10.0.3.1   5/100
+p5       A    10.0.1.105   10.0.1.1   5/100
+p10      B    10.0.2.105   10.0.2.1   5/100
+p16      C    10.0.3.105   10.0.3.1   5/100
+p11      B    10.0.2.106   10.0.2.1   5/100
+r1       r1-eth0=10.0.1.1, r1-eth1=10.0.2.1, r1-eth2=10.0.12.1
+r2       r2-eth0=10.0.3.1, r2-eth1=10.0.12.2
+switches: s1, s2, s3 (OVSBridge, standalone); mode=p2p; N=16
+
+=== r1 r1-eth2: tc -s qdisc show dev r1-eth2 ===
+qdisc netem 8001: root refcnt 13 limit 10000 rate 100Mbit
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+=== r2 r2-eth1: tc -s qdisc show dev r2-eth1 ===
+qdisc netem 8002: root refcnt 13 limit 10000 rate 100Mbit
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+
+# routing evidence collected 2026-10-18 16:02:15 +0500 (time.time()=1792321335.382)
+
+r1# ip route
+10.0.1.0/24 dev r1-eth0 proto kernel scope link src 10.0.1.1 
+10.0.2.0/24 dev r1-eth1 proto kernel scope link src 10.0.2.1 
+10.0.3.0/24 via 10.0.12.2 dev r1-eth2 
+10.0.12.0/30 dev r1-eth2 proto kernel scope link src 10.0.12.1
+
+r1# ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: r1-eth2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc netem state UP group default qlen 1000
+    link/ether be:4e:db:d9:a1:e6 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 10.0.12.1/30 brd 10.0.12.3 scope global r1-eth2
+       valid_lft forever preferred_lft forever
+    inet6 fe80::bc4e:dbff:fed9:a1e6/64 scope link tentative 
+       valid_lft forever preferred_lft forever
+3: r1-eth0@if19: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 5e:4f:94:73:31:0a brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 10.0.1.1/24 brd 10.0.1.255 scope global r1-eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5c4f:94ff:fe73:310a/64 scope link tentative 
+       valid_lft forever preferred_lft forever
+4: r1-eth1@if20: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 6e:ad:a4:12:95:b2 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 10.0.2.1/24 brd 10.0.2.255 scope global r1-eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::6cad:a4ff:fe12:95b2/64 scope link tentative 
+       valid_lft forever preferred_lft forever
+
+r2# ip route
+10.0.1.0/24 via 10.0.12.1 dev r2-eth1 
+10.0.2.0/24 via 10.0.12.1 dev r2-eth1 
+10.0.3.0/24 dev r2-eth0 proto kernel scope link src 10.0.3.1 
+10.0.12.0/30 dev r2-eth1 proto kernel scope link src 10.0.12.2
+
+r2# ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: r2-eth1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc netem state UNKNOWN group default qlen 1000
+    link/ether 02:f3:70:c9:24:79 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 10.0.12.2/30 brd 10.0.12.3 scope global r2-eth1
+       valid_lft forever preferred_lft forever
+    inet6 fe80::f3:70ff:fec9:2479/64 scope link tentative 
+       valid_lft forever preferred_lft forever
+3: r2-eth0@if21: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 3e:5c:e2:2a:73:29 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet 10.0.3.1/24 brd 10.0.3.255 scope global r2-eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::3c5c:e2ff:fe2a:7329/64 scope link tentative 
+       valid_lft forever preferred_lft forever
+
+p16# traceroute -n -w 2 -q 3 -m 8 10.0.1.10
+traceroute to 10.0.1.10 (10.0.1.10), 8 hops max, 60 byte packets
+ 1  10.0.3.1  1.612 ms  1.549 ms  1.525 ms
+ 2  10.0.12.1  1.784 ms  1.779 ms  1.810 ms
+ 3  10.0.1.10  2.088 ms  2.102 ms  2.107 ms
+
+OK: static routes present on r1 and r2; traceroute p16 -> 10.0.1.10 hops 10.0.3.1 -> 10.0.12.1 -> 10.0.1.10
+saved to /mnt/c/Users/SMawahidH/Downloads/CN_Project/p2p-swarm/results/demo/demo_20261018_160213/evidence
+
+==============================================================================
+ STEP 2/8  Create the manifest and show it
+==============================================================================
+  python3 -m common.manifest create data/file50.bin -o results/demo/demo_20261018_160213/file50.manifest.json
+
+wrote /mnt/c/Users/SMawahidH/Downloads/CN_Project/p2p-swarm/results/demo/demo_20261018_160213/file50.manifest.json: name=file50.bin size=52428800 pieces=200 info_hash=282f4d13a12a1ee5912ad64e8848002a37c91b020af30c3edb6bf3bb75ae7369
+{
+  "file_sha256": "d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0",
+  "info_hash": "282f4d13a12a1ee5912ad64e8848002a37c91b020af30c3edb6bf3bb75ae7369",
+  "name": "file50.bin",
+  "num_pieces": 200,
+  "piece_size": 262144,
+  "size": 52428800,
+  "piece_hashes": [
+    "18755ce15b6fc9e4067202847d30334b7d19400f64baa44de7dd0e55bcf20a77",
+    "4b79e86f82a64fabadb50500879a3f8a98402df8765a2f46a91153da65c76a3f",
+    "7aa8224ddfadd546075bbb102bb455b0a4a7dd332906e0cce1ff678bfb9fb434",
+    "... 197 more ..."
+  ]
+}
+  200 pieces x 262144 bytes = 52428800 bytes; info_hash = sha256 of the canonical JSON
+
+==============================================================================
+ STEP 3/8  Start the tracker and the seed; show /debug/state
+==============================================================================
+  tracker on 10.0.1.10:8000 (Flask, announce interval 10 s, expiry 30 s)
+  seed on 10.0.1.20:6881 with the whole file (peer --seed --file data/file50.bin)
+
+  GET http://10.0.1.10:8000/debug/state  (tracker + seed only)
+    info_hash 282f4d13a12a1ee5...  complete 1  incomplete 0  downloaded 0
+      564754c73605...  10.0.1.20   port 6881  left 0         last_seen 0.1 s ago
+
+==============================================================================
+ STEP 4/8  Start 8 leechers across LANs A, B and C
+==============================================================================
+  leechers p1 p6 p12 p2 p7 p13 p3 p8 (round-robin over the 3 LANs), launched together
+  table every 2 s: pieces held = verified piece_recv events; MB from the seed (10.0.1.20) vs from other peers
+
+  t=  0.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    0/200    0.0%        0.0       0.0  starting
+              p6   B   10.0.2.101    0/200    0.0%        0.0       0.0  starting
+              p12  C   10.0.3.101    0/200    0.0%        0.0       0.0  starting
+              p2   A   10.0.1.102    0/200    0.0%        0.0       0.0  starting
+              p7   B   10.0.2.102    0/200    0.0%        0.0       0.0  starting
+              p13  C   10.0.3.102    0/200    0.0%        0.0       0.0  starting
+              p3   A   10.0.1.103    0/200    0.0%        0.0       0.0  starting
+              p8   B   10.0.2.103    0/200    0.0%        0.0       0.0  starting
+  t=  2.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    1/200    0.5%        0.3       0.0  downloading
+              p6   B   10.0.2.101    1/200    0.5%        0.3       0.0  downloading
+              p12  C   10.0.3.101    2/200    1.0%        0.5       0.0  downloading
+              p2   A   10.0.1.102    3/200    1.5%        0.3       0.5  downloading
+              p7   B   10.0.2.102    2/200    1.0%        0.0       0.5  downloading
+              p13  C   10.0.3.102    3/200    1.5%        0.5       0.3  downloading
+              p3   A   10.0.1.103    5/200    2.5%        0.5       0.8  downloading
+              p8   B   10.0.2.103    5/200    2.5%        1.0       0.3  downloading
+  t=  5.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    1/200    0.5%        0.3       0.0  downloading
+              p6   B   10.0.2.101    6/200    3.0%        1.0       0.5  downloading
+              p12  C   10.0.3.101    7/200    3.5%        1.3       0.5  downloading
+              p2   A   10.0.1.102    5/200    2.5%        0.3       1.0  downloading
+              p7   B   10.0.2.102    5/200    2.5%        0.0       1.3  downloading
+              p13  C   10.0.3.102    5/200    2.5%        0.8       0.5  downloading
+              p3   A   10.0.1.103    8/200    4.0%        0.8       1.3  downloading
+              p8   B   10.0.2.103    8/200    4.0%        1.3       0.8  downloading
+  t=  7.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    7/200    3.5%        0.8       1.0  downloading
+              p6   B   10.0.2.101   12/200    6.0%        1.6       1.6  downloading
+              p12  C   10.0.3.101   11/200    5.5%        1.8       1.0  downloading
+              p2   A   10.0.1.102   10/200    5.0%        0.5       2.1  downloading
+              p7   B   10.0.2.102    9/200    4.5%        0.0       2.4  downloading
+              p13  C   10.0.3.102    9/200    4.5%        1.3       1.0  downloading
+              p3   A   10.0.1.103   13/200    6.5%        1.0       2.4  downloading
+              p8   B   10.0.2.103   17/200    8.5%        2.9       1.6  downloading
+  t=  9.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   14/200    7.0%        1.3       2.4  downloading
+              p6   B   10.0.2.101   17/200    8.5%        2.1       2.4  downloading
+              p12  C   10.0.3.101   20/200   10.0%        3.4       1.8  downloading
+              p2   A   10.0.1.102   17/200    8.5%        1.3       3.1  downloading
+              p7   B   10.0.2.102   17/200    8.5%        0.0       4.5  downloading
+              p13  C   10.0.3.102   14/200    7.0%        1.8       1.8  downloading
+              p3   A   10.0.1.103   20/200   10.0%        1.6       3.7  downloading
+              p8   B   10.0.2.103   23/200   11.5%        3.7       2.4  downloading
+  t= 11.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   20/200   10.0%        1.3       3.9  downloading
+              p6   B   10.0.2.101   24/200   12.0%        2.4       3.9  downloading
+              p12  C   10.0.3.101   26/200   13.0%        3.9       2.9  downloading
+              p2   A   10.0.1.102   26/200   13.0%        2.6       4.2  downloading
+              p7   B   10.0.2.102   20/200   10.0%        0.0       5.2  downloading
+              p13  C   10.0.3.102   20/200   10.0%        2.6       2.6  downloading
+              p3   A   10.0.1.103   29/200   14.5%        2.1       5.5  downloading
+              p8   B   10.0.2.103   31/200   15.5%        4.7       3.4  downloading
+  t= 13.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   26/200   13.0%        2.1       4.7  downloading
+              p6   B   10.0.2.101   31/200   15.5%        2.9       5.2  downloading
+              p12  C   10.0.3.101   30/200   15.0%        4.5       3.4  downloading
+              p2   A   10.0.1.102   34/200   17.0%        3.1       5.8  downloading
+              p7   B   10.0.2.102   28/200   14.0%        0.8       6.6  downloading
+              p13  C   10.0.3.102   28/200   14.0%        3.4       3.9  downloading
+              p3   A   10.0.1.103   36/200   18.0%        2.4       7.1  downloading
+              p8   B   10.0.2.103   35/200   17.5%        5.0       4.2  downloading
+  t= 15.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   33/200   16.5%        2.6       6.0  downloading
+              p6   B   10.0.2.101   36/200   18.0%        3.1       6.3  downloading
+              p12  C   10.0.3.101   36/200   18.0%        5.0       4.5  downloading
+              p2   A   10.0.1.102   41/200   20.5%        3.9       6.8  downloading
+              p7   B   10.0.2.102   36/200   18.0%        1.8       7.6  downloading
+              p13  C   10.0.3.102   32/200   16.0%        3.9       4.5  downloading
+              p3   A   10.0.1.103   42/200   21.0%        2.6       8.4  downloading
+              p8   B   10.0.2.103   42/200   21.0%        6.0       5.0  downloading
+  t= 17.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   44/200   22.0%        3.1       8.4  downloading
+              p6   B   10.0.2.101   43/200   21.5%        3.7       7.6  downloading
+              p12  C   10.0.3.101   40/200   20.0%        5.5       5.0  downloading
+              p2   A   10.0.1.102   48/200   24.0%        4.5       8.1  downloading
+              p7   B   10.0.2.102   40/200   20.0%        2.1       8.4  downloading
+              p13  C   10.0.3.102   39/200   19.5%        5.0       5.2  downloading
+              p3   A   10.0.1.103   50/200   25.0%        3.4       9.7  downloading
+              p8   B   10.0.2.103   47/200   23.5%        6.3       6.0  downloading
+  t= 19.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   49/200   24.5%        3.4       9.4  downloading
+              p6   B   10.0.2.101   50/200   25.0%        3.9       9.2  downloading
+              p12  C   10.0.3.101   48/200   24.0%        6.8       5.8  downloading
+              p2   A   10.0.1.102   57/200   28.5%        5.0      10.0  downloading
+              p7   B   10.0.2.102   49/200   24.5%        3.1       9.7  downloading
+              p13  C   10.0.3.102   48/200   24.0%        6.0       6.6  downloading
+              p3   A   10.0.1.103   56/200   28.0%        3.7      11.0  downloading
+              p8   B   10.0.2.103   50/200   25.0%        6.6       6.6  downloading
+  t= 21.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   58/200   29.0%        3.7      11.5  downloading
+              p6   B   10.0.2.101   54/200   27.0%        4.2      10.0  downloading
+              p12  C   10.0.3.101   55/200   27.5%        7.6       6.8  downloading
+              p2   A   10.0.1.102   63/200   31.5%        5.5      11.0  downloading
+              p7   B   10.0.2.102   55/200   27.5%        3.9      10.5  downloading
+              p13  C   10.0.3.102   54/200   27.0%        6.6       7.6  downloading
+              p3   A   10.0.1.103   66/200   33.0%        4.2      13.1  downloading
+              p8   B   10.0.2.103   56/200   28.0%        7.3       7.3  downloading
+  t= 23.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   64/200   32.0%        3.9      12.8  downloading
+              p6   B   10.0.2.101   64/200   32.0%        4.7      12.1  downloading
+              p12  C   10.0.3.101   60/200   30.0%        8.4       7.3  downloading
+              p2   A   10.0.1.102   70/200   35.0%        6.3      12.1  downloading
+              p7   B   10.0.2.102   60/200   30.0%        4.5      11.3  downloading
+              p13  C   10.0.3.102   61/200   30.5%        7.3       8.7  downloading
+              p3   A   10.0.1.103   74/200   37.0%        4.7      14.7  downloading
+              p8   B   10.0.2.103   62/200   31.0%        8.1       8.1  downloading
+  t= 25.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   69/200   34.5%        4.5      13.6  downloading
+              p6   B   10.0.2.101   71/200   35.5%        5.5      13.1  downloading
+              p12  C   10.0.3.101   66/200   33.0%        8.9       8.4  downloading
+              p2   A   10.0.1.102   77/200   38.5%        6.8      13.4  downloading
+              p7   B   10.0.2.102   71/200   35.5%        5.5      13.1  downloading
+              p13  C   10.0.3.102   68/200   34.0%        8.1       9.7  downloading
+              p3   A   10.0.1.103   82/200   41.0%        5.2      16.3  downloading
+              p8   B   10.0.2.103   69/200   34.5%        8.7       9.4  downloading
+  t= 27.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   78/200   39.0%        5.0      15.5  downloading
+              p6   B   10.0.2.101   78/200   39.0%        6.0      14.4  downloading
+              p12  C   10.0.3.101   72/200   36.0%        9.7       9.2  downloading
+              p2   A   10.0.1.102   85/200   42.5%        7.3      14.9  downloading
+              p7   B   10.0.2.102   76/200   38.0%        6.0      13.9  downloading
+              p13  C   10.0.3.102   74/200   37.0%        8.7      10.7  downloading
+              p3   A   10.0.1.103   88/200   44.0%        5.5      17.6  downloading
+              p8   B   10.0.2.103   74/200   37.0%        9.4      10.0  downloading
+  t= 29.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   86/200   43.0%        5.5      17.0  downloading
+              p6   B   10.0.2.101   84/200   42.0%        6.3      15.7  downloading
+              p12  C   10.0.3.101   78/200   39.0%       10.7       9.7  downloading
+              p2   A   10.0.1.102   93/200   46.5%        8.1      16.3  downloading
+              p7   B   10.0.2.102   82/200   41.0%        6.8      14.7  downloading
+              p13  C   10.0.3.102   79/200   39.5%        8.9      11.8  downloading
+              p3   A   10.0.1.103   97/200   48.5%        6.0      19.4  downloading
+              p8   B   10.0.2.103   79/200   39.5%        9.7      11.0  downloading
+  t= 31.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   94/200   47.0%        6.3      18.4  downloading
+              p6   B   10.0.2.101   95/200   47.5%        6.8      18.1  downloading
+              p12  C   10.0.3.101   85/200   42.5%       11.8      10.5  downloading
+              p2   A   10.0.1.102  100/200   50.0%        8.9      17.3  downloading
+              p7   B   10.0.2.102   87/200   43.5%        7.1      15.7  downloading
+              p13  C   10.0.3.102   83/200   41.5%        9.4      12.3  downloading
+              p3   A   10.0.1.103  106/200   53.0%        6.6      21.2  downloading
+              p8   B   10.0.2.103   84/200   42.0%       10.2      11.8  downloading
+  t= 33.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   99/200   49.5%        6.6      19.4  downloading
+              p6   B   10.0.2.101  101/200   50.5%        7.1      19.4  downloading
+              p12  C   10.0.3.101   90/200   45.0%       12.3      11.3  downloading
+              p2   A   10.0.1.102  108/200   54.0%        9.7      18.6  downloading
+              p7   B   10.0.2.102   93/200   46.5%        7.6      16.8  downloading
+              p13  C   10.0.3.102   91/200   45.5%       10.2      13.6  downloading
+              p3   A   10.0.1.103  116/200   58.0%        7.6      22.8  downloading
+              p8   B   10.0.2.103   89/200   44.5%       10.7      12.6  downloading
+  t= 35.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.1      21.2  downloading
+              p6   B   10.0.2.101  109/200   54.5%        7.6      21.0  downloading
+              p12  C   10.0.3.101   96/200   48.0%       13.1      12.1  downloading
+              p2   A   10.0.1.102  116/200   58.0%       10.5      19.9  downloading
+              p7   B   10.0.2.102  100/200   50.0%        8.4      17.8  downloading
+              p13  C   10.0.3.102   96/200   48.0%       10.7      14.4  downloading
+              p3   A   10.0.1.103  124/200   62.0%        8.1      24.4  downloading
+              p8   B   10.0.2.103   92/200   46.0%       11.0      13.1  downloading
+  t= 37.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  116/200   58.0%        7.6      22.8  downloading
+              p6   B   10.0.2.101  119/200   59.5%        8.1      23.1  downloading
+              p12  C   10.0.3.101  102/200   51.0%       13.9      12.8  downloading
+              p2   A   10.0.1.102  126/200   63.0%       11.5      21.5  downloading
+              p7   B   10.0.2.102  105/200   52.5%        8.9      18.6  downloading
+              p13  C   10.0.3.102  101/200   50.5%       11.3      15.2  downloading
+              p3   A   10.0.1.103  131/200   65.5%        8.7      25.7  downloading
+              p8   B   10.0.2.103   97/200   48.5%       11.3      14.2  downloading
+  t= 40.4 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  119/200   59.5%        7.9      23.3  downloading
+              p6   B   10.0.2.101  121/200   60.5%        8.1      23.6  downloading
+              p12  C   10.0.3.101  103/200   51.5%       13.9      13.1  downloading
+              p2   A   10.0.1.102  127/200   63.5%       11.8      21.5  downloading
+              p7   B   10.0.2.102  106/200   53.0%        8.9      18.9  downloading
+              p13  C   10.0.3.102  102/200   51.0%       11.5      15.2  downloading
+              p3   A   10.0.1.103  132/200   66.0%        8.9      25.7  downloading
+              p8   B   10.0.2.103   99/200   49.5%       11.5      14.4  downloading
+  t= 42.4 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  124/200   62.0%        8.1      24.4  downloading
+              p6   B   10.0.2.101  128/200   64.0%        8.4      25.2  downloading
+              p12  C   10.0.3.101  106/200   53.0%       14.4      13.4  downloading
+              p2   A   10.0.1.102  134/200   67.0%       12.6      22.5  downloading
+              p7   B   10.0.2.102  113/200   56.5%       10.0      19.7  downloading
+              p13  C   10.0.3.102  108/200   54.0%       12.1      16.3  downloading
+              p3   A   10.0.1.103  143/200   71.5%        9.4      28.0  downloading
+              p8   B   10.0.2.103  103/200   51.5%       12.1      14.9  downloading
+  t= 44.4 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  132/200   66.0%        8.4      26.2  downloading
+              p6   B   10.0.2.101  135/200   67.5%        8.7      26.7  downloading
+              p12  C   10.0.3.101  112/200   56.0%       14.9      14.4  downloading
+              p2   A   10.0.1.102  141/200   70.5%       13.4      23.6  downloading
+              p7   B   10.0.2.102  119/200   59.5%       10.7      20.4  downloading
+              p13  C   10.0.3.102  113/200   56.5%       12.3      17.3  downloading
+              p3   A   10.0.1.103  153/200   76.5%       10.5      29.6  downloading
+              p8   B   10.0.2.103  110/200   55.0%       12.8      16.0  downloading
+  t= 46.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  136/200   68.0%        8.9      26.7  downloading
+              p6   B   10.0.2.101  147/200   73.5%        9.2      29.4  downloading
+              p12  C   10.0.3.101  119/200   59.5%       16.0      15.2  downloading
+              p2   A   10.0.1.102  146/200   73.0%       13.6      24.6  downloading
+              p7   B   10.0.2.102  126/200   63.0%       11.3      21.8  downloading
+              p13  C   10.0.3.102  119/200   59.5%       13.4      17.8  downloading
+              p3   A   10.0.1.103  161/200   80.5%       11.0      31.2  downloading
+              p8   B   10.0.2.103  115/200   57.5%       13.4      16.8  downloading
+  t= 48.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  145/200   72.5%        9.2      28.8  downloading
+              p6   B   10.0.2.101  151/200   75.5%        9.4      30.1  downloading
+              p12  C   10.0.3.101  123/200   61.5%       16.5      15.7  downloading
+              p2   A   10.0.1.102  154/200   77.0%       14.2      26.2  downloading
+              p7   B   10.0.2.102  131/200   65.5%       12.1      22.3  downloading
+              p13  C   10.0.3.102  126/200   63.0%       14.2      18.9  downloading
+              p3   A   10.0.1.103  168/200   84.0%       11.5      32.5  downloading
+              p8   B   10.0.2.103  120/200   60.0%       14.2      17.3  downloading
+  t= 50.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  153/200   76.5%        9.4      30.7  downloading
+              p6   B   10.0.2.101  159/200   79.5%       10.2      31.5  downloading
+              p12  C   10.0.3.101  129/200   64.5%       17.0      16.8  downloading
+              p2   A   10.0.1.102  164/200   82.0%       14.7      28.3  downloading
+              p7   B   10.0.2.102  140/200   70.0%       13.1      23.6  downloading
+              p13  C   10.0.3.102  133/200   66.5%       14.7      20.2  downloading
+              p3   A   10.0.1.103  176/200   88.0%       11.8      34.3  downloading
+              p8   B   10.0.2.103  126/200   63.0%       14.9      18.1  downloading
+  t= 52.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  163/200   81.5%       10.0      32.8  downloading
+              p6   B   10.0.2.101  167/200   83.5%       10.7      33.0  downloading
+              p12  C   10.0.3.101  135/200   67.5%       17.6      17.8  downloading
+              p2   A   10.0.1.102  167/200   83.5%       14.9      28.8  downloading
+              p7   B   10.0.2.102  146/200   73.0%       13.6      24.6  downloading
+              p13  C   10.0.3.102  139/200   69.5%       15.7      20.7  downloading
+              p3   A   10.0.1.103  185/200   92.5%       12.8      35.7  downloading
+              p8   B   10.0.2.103  131/200   65.5%       15.5      18.9  downloading
+  t= 54.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  170/200   85.0%       10.5      34.1  downloading
+              p6   B   10.0.2.101  176/200   88.0%       11.3      34.9  downloading
+              p12  C   10.0.3.101  138/200   69.0%       18.1      18.1  downloading
+              p2   A   10.0.1.102  173/200   86.5%       15.5      29.9  downloading
+              p7   B   10.0.2.102  151/200   75.5%       14.2      25.4  downloading
+              p13  C   10.0.3.102  146/200   73.0%       16.5      21.8  downloading
+              p3   A   10.0.1.103  192/200   96.0%       13.1      37.2  downloading
+              p8   B   10.0.2.103  135/200   67.5%       16.0      19.4  downloading
+  t= 56.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  175/200   87.5%       10.7      35.1  downloading
+              p6   B   10.0.2.101  187/200   93.5%       12.1      37.0  downloading
+              p12  C   10.0.3.101  145/200   72.5%       18.9      19.1  downloading
+              p2   A   10.0.1.102  181/200   90.5%       16.0      31.5  downloading
+              p7   B   10.0.2.102  158/200   79.0%       14.9      26.5  downloading
+              p13  C   10.0.3.102  152/200   76.0%       17.3      22.5  downloading
+              p3   A   10.0.1.103  198/200   99.0%       13.9      38.0  downloading
+              p8   B   10.0.2.103  142/200   71.0%       16.5      20.7  downloading
+  t= 58.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  185/200   92.5%       11.3      37.2  downloading
+              p6   B   10.0.2.101  193/200   96.5%       12.6      38.0  downloading
+              p12  C   10.0.3.101  151/200   75.5%       19.4      20.2  downloading
+              p2   A   10.0.1.102  192/200   96.0%       16.8      33.6  downloading
+              p7   B   10.0.2.102  164/200   82.0%       15.7      27.3  downloading
+              p13  C   10.0.3.102  158/200   79.0%       18.1      23.3  downloading
+              p3   A   10.0.1.103  200/200  100.0%       13.9      38.5  complete ok=True
+              p8   B   10.0.2.103  148/200   74.0%       17.3      21.5  downloading
+  t= 60.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  193/200   96.5%       11.5      39.1  downloading
+              p6   B   10.0.2.101  197/200   98.5%       12.6      39.1  downloading
+              p12  C   10.0.3.101  161/200   80.5%       21.0      21.2  downloading
+              p2   A   10.0.1.102  196/200   98.0%       17.0      34.3  downloading
+              p7   B   10.0.2.102  170/200   85.0%       16.0      28.6  downloading
+              p13  C   10.0.3.102  165/200   82.5%       18.6      24.6  downloading
+              p3   A   10.0.1.103  200/200  100.0%       13.9      38.5  complete ok=True
+              p8   B   10.0.2.103  155/200   77.5%       18.6      22.0  downloading
+  t= 62.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  198/200   99.0%       11.8      40.1  downloading
+              p6   B   10.0.2.101  200/200  100.0%       12.6      39.8  complete ok=True
+              p12  C   10.0.3.101  171/200   85.5%       22.3      22.5  downloading
+              p2   A   10.0.1.102  200/200  100.0%       17.0      35.4  downloading
+              p7   B   10.0.2.102  179/200   89.5%       16.8      30.1  downloading
+              p13  C   10.0.3.102  170/200   85.0%       18.9      25.7  downloading
+              p3   A   10.0.1.103  200/200  100.0%       13.9      38.5  complete ok=True
+              p8   B   10.0.2.103  169/200   84.5%       20.7      23.6  downloading
+  t= 64.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  199/200   99.5%       11.8      40.4  downloading
+              p6   B   10.0.2.101  200/200  100.0%       12.6      39.8  complete ok=True
+              p12  C   10.0.3.101  182/200   91.0%       23.3      24.4  downloading
+              p2   A   10.0.1.102  200/200  100.0%       17.0      35.4  complete ok=True
+              p7   B   10.0.2.102  187/200   93.5%       17.3      31.7  downloading
+              p13  C   10.0.3.102  176/200   88.0%       19.4      26.7  downloading
+              p3   A   10.0.1.103  200/200  100.0%       13.9      38.5  complete ok=True
+              p8   B   10.0.2.103  181/200   90.5%       22.5      24.9  downloading
+  t= 66.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       11.8      40.6  complete ok=True
+              p6   B   10.0.2.101  200/200  100.0%       12.6      39.8  complete ok=True
+              p12  C   10.0.3.101  194/200   97.0%       25.2      25.7  downloading
+              p2   A   10.0.1.102  200/200  100.0%       17.0      35.4  complete ok=True
+              p7   B   10.0.2.102  194/200   97.0%       17.3      33.6  downloading
+              p13  C   10.0.3.102  187/200   93.5%       20.2      28.8  downloading
+              p3   A   10.0.1.103  200/200  100.0%       13.9      38.5  complete ok=True
+              p8   B   10.0.2.103  193/200   96.5%       24.4      26.2  downloading
+  t= 68.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       11.8      40.6  complete ok=True
+              p6   B   10.0.2.101  200/200  100.0%       12.6      39.8  complete ok=True
+              p12  C   10.0.3.101  199/200   99.5%       26.0      26.2  downloading
+              p2   A   10.0.1.102  200/200  100.0%       17.0      35.4  complete ok=True
+              p7   B   10.0.2.102  199/200   99.5%       18.1      34.1  downloading
+              p13  C   10.0.3.102  199/200   99.5%       21.2      30.9  downloading
+              p3   A   10.0.1.103  200/200  100.0%       13.9      38.5  complete ok=True
+              p8   B   10.0.2.103  200/200  100.0%       25.2      27.3  complete ok=True
+  t= 69.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       11.8      40.6  complete ok=True
+              p6   B   10.0.2.101  200/200  100.0%       12.6      39.8  complete ok=True
+              p12  C   10.0.3.101  200/200  100.0%       26.0      26.5  complete ok=True
+              p2   A   10.0.1.102  200/200  100.0%       17.0      35.4  complete ok=True
+              p7   B   10.0.2.102  200/200  100.0%       18.1      34.3  complete ok=True
+              p13  C   10.0.3.102  200/200  100.0%       21.2      31.2  complete ok=True
+              p3   A   10.0.1.103  200/200  100.0%       13.9      38.5  complete ok=True
+              p8   B   10.0.2.103  200/200  100.0%       25.2      27.3  complete ok=True
+
+  p2p distribution time (max complete - min start): 68.5 s
+  GET http://10.0.1.10:8000/debug/state  (all 8 complete, seeding until stopped)
+    info_hash 282f4d13a12a1ee5...  complete 9  incomplete 0  downloaded 8
+      769bcbc91716...  10.0.1.101  port 6881  left 0         last_seen 3.6 s ago
+      54390f5437f2...  10.0.1.102  port 6881  left 0         last_seen 3.5 s ago
+      3425237cf77e...  10.0.1.103  port 6881  left 0         last_seen 3.5 s ago
+      564754c73605...  10.0.1.20   port 6881  left 0         last_seen 4.3 s ago
+      595213b27408...  10.0.2.101  port 6881  left 0         last_seen 3.5 s ago
+      836e0907cd71...  10.0.2.102  port 6881  left 0         last_seen 0.5 s ago
+      3938b97bbc31...  10.0.2.103  port 6881  left 0         last_seen 1.0 s ago
+      71b26ef5a263...  10.0.3.101  port 6881  left 0         last_seen 0.6 s ago
+      4792258d9b52...  10.0.3.102  port 6881  left 0         last_seen 0.5 s ago
+  step-4 leechers stopped (SIGTERM -> announce stopped)
+
+==============================================================================
+ STEP 5/8  Integrity: a peer that corrupts 30% of the pieces it uploads
+==============================================================================
+  p14 (10.0.3.103, LAN C) is not one of the 8 leechers. It is started as a SECOND
+  SEED (--seed --file) with --corrupt-rate 0.3: a leecher holding nothing
+  would have no pieces to upload, so it would never be asked for one. As a
+  seed it advertises every piece and is chosen like any other uploader.
+  It flips one byte in ~30% of the PIECEs it sends. Each receiving leecher
+  checks SHA-256 per piece: hash_fail -> piece re-queued elsewhere, a strike;
+  3 strikes -> ban (connection closed, never reconnected).
+  8 fresh leechers (new data dirs) download while it is in the swarm.
+
+  t=  0.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    0/200    0.0%        0.0       0.0  starting
+              p6   B   10.0.2.101    0/200    0.0%        0.0       0.0  starting
+              p12  C   10.0.3.101    0/200    0.0%        0.0       0.0  starting
+              p2   A   10.0.1.102    0/200    0.0%        0.0       0.0  starting
+              p7   B   10.0.2.102    0/200    0.0%        0.0       0.0  starting
+              p13  C   10.0.3.102    0/200    0.0%        0.0       0.0  starting
+              p3   A   10.0.1.103    0/200    0.0%        0.0       0.0  starting
+              p8   B   10.0.2.103    0/200    0.0%        0.0       0.0  starting
+  t=  2.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    3/200    1.5%        0.8       0.0  downloading
+              p6   B   10.0.2.101    4/200    2.0%        0.5       0.5  downloading
+              p12  C   10.0.3.101    1/200    0.5%        0.3       0.0  downloading
+              p2   A   10.0.1.102    2/200    1.0%        0.5       0.0  downloading
+              p7   B   10.0.2.102    2/200    1.0%        0.3       0.3  downloading
+              p13  C   10.0.3.102    3/200    1.5%        0.5       0.3  downloading
+              p3   A   10.0.1.103    1/200    0.5%        0.3       0.0  downloading
+              p8   B   10.0.2.103    4/200    2.0%        0.3       0.8  downloading
+  t=  4.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    6/200    3.0%        1.0       0.5  downloading
+              p6   B   10.0.2.101   10/200    5.0%        1.0       1.6  downloading
+              p12  C   10.0.3.101   10/200    5.0%        1.0       1.6  downloading
+              p2   A   10.0.1.102    9/200    4.5%        0.8       1.6  downloading
+              p7   B   10.0.2.102    7/200    3.5%        0.8       1.0  downloading  hash_fail x1
+              p13  C   10.0.3.102    8/200    4.0%        0.8       1.3  downloading
+              p3   A   10.0.1.103   11/200    5.5%        1.6       1.3  downloading
+              p8   B   10.0.2.103    8/200    4.0%        0.5       1.6  downloading
+  t=  6.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   12/200    6.0%        1.3       1.8  downloading
+              p6   B   10.0.2.101   16/200    8.0%        1.3       2.9  downloading
+              p12  C   10.0.3.101   18/200    9.0%        1.8       2.9  downloading
+              p2   A   10.0.1.102   15/200    7.5%        1.6       2.4  downloading
+              p7   B   10.0.2.102   13/200    6.5%        1.0       2.4  downloading  hash_fail x1
+              p13  C   10.0.3.102   20/200   10.0%        2.1       3.1  downloading
+              p3   A   10.0.1.103   19/200    9.5%        2.6       2.4  downloading
+              p8   B   10.0.2.103   14/200    7.0%        1.0       2.6  downloading
+  t=  8.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   17/200    8.5%        1.6       2.9  downloading
+              p6   B   10.0.2.101   24/200   12.0%        2.1       4.2  downloading
+              p12  C   10.0.3.101   26/200   13.0%        2.6       4.2  downloading  hash_fail x1
+              p2   A   10.0.1.102   24/200   12.0%        2.6       3.7  downloading
+              p7   B   10.0.2.102   21/200   10.5%        1.6       3.9  downloading  hash_fail x1
+              p13  C   10.0.3.102   26/200   13.0%        2.4       4.5  downloading
+              p3   A   10.0.1.103   25/200   12.5%        2.9       3.7  downloading
+              p8   B   10.0.2.103   20/200   10.0%        1.3       3.9  downloading
+  t= 10.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   26/200   13.0%        2.6       4.2  downloading
+              p6   B   10.0.2.101   33/200   16.5%        3.1       5.5  downloading
+              p12  C   10.0.3.101   33/200   16.5%        2.9       5.8  downloading  hash_fail x1
+              p2   A   10.0.1.102   30/200   15.0%        3.4       4.5  downloading  hash_fail x1
+              p7   B   10.0.2.102   30/200   15.0%        2.1       5.8  downloading  hash_fail x1
+              p13  C   10.0.3.102   33/200   16.5%        2.9       5.8  downloading
+              p3   A   10.0.1.103   31/200   15.5%        3.4       4.7  downloading
+              p8   B   10.0.2.103   28/200   14.0%        1.8       5.5  downloading  hash_fail x1
+  t= 12.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   35/200   17.5%        3.7       5.5  downloading
+              p6   B   10.0.2.101   38/200   19.0%        3.7       6.3  downloading
+              p12  C   10.0.3.101   40/200   20.0%        3.4       7.1  downloading  hash_fail x1
+              p2   A   10.0.1.102   37/200   18.5%        4.2       5.5  downloading  hash_fail x1
+              p7   B   10.0.2.102   39/200   19.5%        2.4       7.9  downloading  hash_fail x1
+              p13  C   10.0.3.102   40/200   20.0%        3.4       7.1  downloading  hash_fail x1
+              p3   A   10.0.1.103   38/200   19.0%        3.9       6.0  downloading
+              p8   B   10.0.2.103   32/200   16.0%        2.4       6.0  downloading  hash_fail x1
+  t= 14.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   41/200   20.5%        3.9       6.8  downloading  hash_fail x1
+              p6   B   10.0.2.101   45/200   22.5%        4.2       7.6  downloading  hash_fail x1
+              p12  C   10.0.3.101   45/200   22.5%        3.7       8.1  downloading  hash_fail x1
+              p2   A   10.0.1.102   47/200   23.5%        5.8       6.6  downloading  hash_fail x1
+              p7   B   10.0.2.102   46/200   23.0%        2.9       9.2  downloading  hash_fail x1
+              p13  C   10.0.3.102   47/200   23.5%        3.9       8.4  downloading  hash_fail x1
+              p3   A   10.0.1.103   43/200   21.5%        4.2       7.1  downloading  hash_fail x1
+              p8   B   10.0.2.103   38/200   19.0%        3.1       6.8  downloading  hash_fail x1
+  t= 16.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   46/200   23.0%        4.5       7.6  downloading  hash_fail x1
+              p6   B   10.0.2.101   50/200   25.0%        4.5       8.7  downloading  hash_fail x1
+              p12  C   10.0.3.101   52/200   26.0%        3.9       9.7  downloading  hash_fail x1
+              p2   A   10.0.1.102   54/200   27.0%        7.1       7.1  downloading  hash_fail x2
+              p7   B   10.0.2.102   54/200   27.0%        3.1      11.0  downloading  hash_fail x1
+              p13  C   10.0.3.102   53/200   26.5%        4.2       9.7  downloading  hash_fail x1
+              p3   A   10.0.1.103   49/200   24.5%        4.5       8.4  downloading  hash_fail x1
+              p8   B   10.0.2.103   49/200   24.5%        4.5       8.4  downloading  hash_fail x1
+  t= 18.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   53/200   26.5%        5.0       8.9  downloading  hash_fail x1
+              p6   B   10.0.2.101   56/200   28.0%        4.7      10.0  downloading  hash_fail x2
+              p12  C   10.0.3.101   58/200   29.0%        4.5      10.7  downloading  hash_fail x1
+              p2   A   10.0.1.102   62/200   31.0%        8.1       8.1  downloading  hash_fail x2
+              p7   B   10.0.2.102   63/200   31.5%        3.7      12.8  downloading  hash_fail x1
+              p13  C   10.0.3.102   60/200   30.0%        4.7      11.0  downloading  hash_fail x1
+              p3   A   10.0.1.103   56/200   28.0%        5.0       9.7  downloading  hash_fail x1
+              p8   B   10.0.2.103   55/200   27.5%        5.0       9.4  downloading  hash_fail x1
+  t= 20.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   62/200   31.0%        6.0      10.2  downloading  hash_fail x1
+              p6   B   10.0.2.101   63/200   31.5%        5.2      11.3  downloading  hash_fail x2
+              p12  C   10.0.3.101   66/200   33.0%        5.0      12.3  downloading  hash_fail x1
+              p2   A   10.0.1.102   68/200   34.0%        8.9       8.9  downloading  hash_fail x2
+              p7   B   10.0.2.102   73/200   36.5%        4.5      14.7  downloading  hash_fail x1
+              p13  C   10.0.3.102   66/200   33.0%        5.0      12.3  downloading  hash_fail x1
+              p3   A   10.0.1.103   63/200   31.5%        5.5      11.0  downloading  hash_fail x1
+              p8   B   10.0.2.103   60/200   30.0%        5.5      10.2  downloading  hash_fail x2
+  t= 22.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   74/200   37.0%        7.6      11.8  downloading  hash_fail x1
+              p6   B   10.0.2.101   67/200   33.5%        5.8      11.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101   72/200   36.0%        5.5      13.4  downloading  hash_fail x2
+              p2   A   10.0.1.102   75/200   37.5%       10.0       9.7  downloading  hash_fail x2
+              p7   B   10.0.2.102   83/200   41.5%        4.7      17.0  downloading  hash_fail x1
+              p13  C   10.0.3.102   71/200   35.5%        5.2      13.4  downloading  hash_fail x2
+              p3   A   10.0.1.103   68/200   34.0%        5.8      12.1  downloading  hash_fail x1
+              p8   B   10.0.2.103   67/200   33.5%        6.0      11.5  downloading  hash_fail x2
+  t= 24.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   86/200   43.0%        9.7      12.8  downloading  hash_fail x1
+              p6   B   10.0.2.101   72/200   36.0%        6.0      12.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101   78/200   39.0%        5.8      14.7  downloading  hash_fail x2
+              p2   A   10.0.1.102   78/200   39.0%       10.5      10.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102   91/200   45.5%        5.2      18.6  downloading  hash_fail x1
+              p13  C   10.0.3.102   76/200   38.0%        5.5      14.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103   73/200   36.5%        6.0      13.1  downloading  hash_fail x2
+              p8   B   10.0.2.103   74/200   37.0%        6.6      12.8  downloading  hash_fail x2
+  t= 26.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   98/200   49.0%       11.5      14.2  downloading  hash_fail x1
+              p6   B   10.0.2.101   79/200   39.5%        6.6      14.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101   84/200   42.0%        6.0      16.0  downloading  hash_fail x2
+              p2   A   10.0.1.102   83/200   41.5%       11.3      10.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102   99/200   49.5%        5.5      20.4  downloading  hash_fail x1
+              p13  C   10.0.3.102   86/200   43.0%        6.0      16.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103   83/200   41.5%        6.6      15.2  downloading  hash_fail x2
+              p8   B   10.0.2.103   76/200   38.0%        6.8      13.1  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 28.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  110/200   55.0%       13.1      15.7  downloading  hash_fail x1
+              p6   B   10.0.2.101   85/200   42.5%        6.8      15.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101   93/200   46.5%        6.8      17.6  downloading  hash_fail x2
+              p2   A   10.0.1.102   90/200   45.0%       11.8      11.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  105/200   52.5%        5.8      21.8  downloading  hash_fail x1
+              p13  C   10.0.3.102   92/200   46.0%        6.3      17.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103   90/200   45.0%        7.1      16.5  downloading  hash_fail x2
+              p8   B   10.0.2.103   85/200   42.5%        7.3      14.9  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 32.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  114/200   57.0%       13.6      16.3  downloading  hash_fail x1
+              p6   B   10.0.2.101   89/200   44.5%        7.1      16.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101   98/200   49.0%        7.3      18.4  downloading  hash_fail x2
+              p2   A   10.0.1.102   93/200   46.5%       12.1      12.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  113/200   56.5%        6.3      23.3  downloading  hash_fail x1
+              p13  C   10.0.3.102   96/200   48.0%        6.8      18.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103   96/200   48.0%        7.3      17.8  downloading  hash_fail x2
+              p8   B   10.0.2.103   88/200   44.0%        7.6      15.5  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 34.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  122/200   61.0%       14.2      17.8  downloading  hash_fail x1
+              p6   B   10.0.2.101   95/200   47.5%        7.9      17.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  106/200   53.0%        7.9      19.9  downloading  hash_fail x2
+              p2   A   10.0.1.102   99/200   49.5%       12.8      13.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  121/200   60.5%        6.8      24.9  downloading  hash_fail x1
+              p13  C   10.0.3.102  103/200   51.5%        7.1      19.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  103/200   51.5%        7.9      19.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103   97/200   48.5%        8.7      16.8  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 36.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  130/200   65.0%       14.7      19.4  downloading  hash_fail x1
+              p6   B   10.0.2.101  103/200   51.5%        8.7      18.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  114/200   57.0%        8.4      21.5  downloading  hash_fail x2
+              p2   A   10.0.1.102  108/200   54.0%       14.2      14.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  128/200   64.0%        7.3      26.2  downloading  hash_fail x2
+              p13  C   10.0.3.102  110/200   55.0%        7.6      21.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  108/200   54.0%        8.1      20.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  102/200   51.0%        8.9      17.8  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 38.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  138/200   69.0%       15.7      20.4  downloading  hash_fail x1
+              p6   B   10.0.2.101  110/200   55.0%        9.2      19.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  121/200   60.5%        8.9      22.8  downloading  hash_fail x2
+              p2   A   10.0.1.102  115/200   57.5%       14.9      15.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  137/200   68.5%        7.9      28.0  downloading  hash_fail x2
+              p13  C   10.0.3.102  116/200   58.0%        7.9      22.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  116/200   58.0%        8.7      21.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  108/200   54.0%        9.2      19.1  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 40.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  146/200   73.0%       16.3      22.0  downloading  hash_fail x2
+              p6   B   10.0.2.101  115/200   57.5%        9.7      20.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  129/200   64.5%        9.7      24.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  120/200   60.0%       15.5      16.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  146/200   73.0%        8.7      29.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  123/200   61.5%        8.7      23.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  123/200   61.5%        9.2      23.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  112/200   56.0%        9.7      19.7  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 42.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  154/200   77.0%       17.0      23.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  121/200   60.5%       10.2      21.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  137/200   68.5%       10.7      25.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  128/200   64.0%       16.3      17.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  153/200   76.5%        8.9      31.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  131/200   65.5%        9.2      25.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  133/200   66.5%        9.7      25.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  119/200   59.5%       10.2      21.0  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 44.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  161/200   80.5%       17.6      24.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  129/200   64.5%       10.7      23.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  143/200   71.5%       11.3      26.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  135/200   67.5%       16.8      18.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  159/200   79.5%        9.4      32.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  138/200   69.0%       10.0      26.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  139/200   69.5%       10.2      26.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  123/200   61.5%       10.7      21.5  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 46.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  169/200   84.5%       18.4      26.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  135/200   67.5%       11.5      23.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  152/200   76.0%       12.1      27.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  140/200   70.0%       17.3      19.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  166/200   83.0%       10.0      33.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  144/200   72.0%       10.2      27.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  146/200   73.0%       10.7      27.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  128/200   64.0%       11.0      22.5  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 48.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  175/200   87.5%       19.1      26.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  142/200   71.0%       12.1      25.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  157/200   78.5%       12.6      28.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  149/200   74.5%       18.1      21.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  175/200   87.5%       11.0      34.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  152/200   76.0%       11.0      28.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  153/200   76.5%       11.3      28.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  133/200   66.5%       11.5      23.3  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 50.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  182/200   91.0%       19.7      28.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  150/200   75.0%       12.8      26.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  165/200   82.5%       13.4      29.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  155/200   77.5%       18.6      22.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  182/200   91.0%       11.3      36.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  157/200   78.5%       11.5      29.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  161/200   80.5%       11.8      30.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  141/200   70.5%       12.3      24.6  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 52.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  187/200   93.5%       20.2      28.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  155/200   77.5%       13.4      27.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  170/200   85.0%       13.9      30.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  160/200   80.0%       18.9      23.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  191/200   95.5%       12.3      37.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  164/200   82.0%       12.1      30.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  167/200   83.5%       12.3      31.5  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  146/200   73.0%       12.8      25.4  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 54.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  196/200   98.0%       20.7      30.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  162/200   81.0%       14.4      28.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  175/200   87.5%       14.2      31.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  166/200   83.0%       19.4      24.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  197/200   98.5%       12.6      39.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  173/200   86.5%       13.1      32.2  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  173/200   86.5%       12.6      32.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  153/200   76.5%       13.6      26.5  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 56.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       20.7      31.7  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  169/200   84.5%       15.2      29.1  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  183/200   91.5%       14.9      33.0  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  175/200   87.5%       20.2      25.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  200/200  100.0%       12.8      39.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  181/200   90.5%       13.9      33.6  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  182/200   91.0%       13.4      34.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  158/200   79.0%       14.4      27.0  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 58.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       20.7      31.7  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  177/200   88.5%       16.0      30.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  191/200   95.5%       15.2      34.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  186/200   93.0%       21.5      27.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  200/200  100.0%       12.8      39.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  189/200   94.5%       14.7      34.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  192/200   96.0%       13.9      36.4  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  165/200   82.5%       15.2      28.0  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 60.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       20.7      31.7  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  193/200   96.5%       17.8      32.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  197/200   98.5%       15.7      35.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  195/200   97.5%       22.3      28.8  downloading  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  200/200  100.0%       12.8      39.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  194/200   97.0%       14.9      35.9  downloading  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  198/200   99.0%       14.2      37.7  downloading  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  174/200   87.0%       16.5      29.1  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 62.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       20.7      31.7  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  199/200   99.5%       18.9      33.3  downloading  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  200/200  100.0%       16.0      36.4  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  200/200  100.0%       22.8      29.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  200/200  100.0%       12.8      39.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  200/200  100.0%       15.5      37.0  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  200/200  100.0%       14.4      38.0  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  195/200   97.5%       19.1      32.0  downloading  hash_fail x3  BANNED 10.0.3.103
+  t= 64.1 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  200/200  100.0%       20.7      31.7  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p6   B   10.0.2.101  200/200  100.0%       18.9      33.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p12  C   10.0.3.101  200/200  100.0%       16.0      36.4  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p2   A   10.0.1.102  200/200  100.0%       22.8      29.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p7   B   10.0.2.102  200/200  100.0%       12.8      39.6  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p13  C   10.0.3.102  200/200  100.0%       15.5      37.0  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p3   A   10.0.1.103  200/200  100.0%       14.4      38.0  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+              p8   B   10.0.2.103  200/200  100.0%       19.7      32.8  complete ok=True  hash_fail x3  BANNED 10.0.3.103
+
+  hash_fail events (24):
+    p1   piece 164 from 10.0.3.103  strikes 1
+    p1   piece  18 from 10.0.3.103  strikes 2
+    p1   piece 166 from 10.0.3.103  strikes 3
+    p6   piece   2 from 10.0.3.103  strikes 1
+    p6   piece 167 from 10.0.3.103  strikes 2
+    p6   piece 118 from 10.0.3.103  strikes 3
+    p12  piece 124 from 10.0.3.103  strikes 1
+    p12  piece 139 from 10.0.3.103  strikes 2
+    p12  piece  12 from 10.0.3.103  strikes 3
+    p2   piece  42 from 10.0.3.103  strikes 1
+    p2   piece  37 from 10.0.3.103  strikes 2
+    p2   piece  22 from 10.0.3.103  strikes 3
+    p7   piece 122 from 10.0.3.103  strikes 1
+    p7   piece 146 from 10.0.3.103  strikes 2
+    p7   piece  77 from 10.0.3.103  strikes 3
+    p13  piece 190 from 10.0.3.103  strikes 1
+    p13  piece   8 from 10.0.3.103  strikes 2
+    p13  piece  14 from 10.0.3.103  strikes 3
+    p3   piece 108 from 10.0.3.103  strikes 1
+    p3   piece  86 from 10.0.3.103  strikes 2
+    p3   piece 104 from 10.0.3.103  strikes 3
+    p8   piece 103 from 10.0.3.103  strikes 1
+    p8   piece  18 from 10.0.3.103  strikes 2
+    p8   piece 154 from 10.0.3.103  strikes 3
+  ban events (8):
+    p1   banned 10.0.3.103:6881 (peer_id 2f1044e66240...) after 3 strikes
+    p6   banned 10.0.3.103:6881 (peer_id 2f1044e66240...) after 3 strikes
+    p12  banned 10.0.3.103:6881 (peer_id 2f1044e66240...) after 3 strikes
+    p2   banned 10.0.3.103:6881 (peer_id 2f1044e66240...) after 3 strikes
+    p7   banned 10.0.3.103:6881 (peer_id 2f1044e66240...) after 3 strikes
+    p13  banned 10.0.3.103:6881 (peer_id 2f1044e66240...) after 3 strikes
+    p3   banned 10.0.3.103:53084 (peer_id 2f1044e66240...) after 3 strikes
+    p8   banned 10.0.3.103:6881 (peer_id 2f1044e66240...) after 3 strikes
+  p14 sent 85 PIECEs, 24 of them corrupted
+
+  whole-file check of every step-5 output (python3 -m common.manifest verify):
+    p1   complete.ok=True  verify exit 0  OK
+    p6   complete.ok=True  verify exit 0  OK
+    p12  complete.ok=True  verify exit 0  OK
+    p2   complete.ok=True  verify exit 0  OK
+    p7   complete.ok=True  verify exit 0  OK
+    p13  complete.ok=True  verify exit 0  OK
+    p3   complete.ok=True  verify exit 0  OK
+    p8   complete.ok=True  verify exit 0  OK
+
+  result: 24 hash_fail, 8 ban, 0 corrupt output files
+
+==============================================================================
+ STEP 6/8  Churn: the seed leaves, 2 leechers are killed, the tracker expires them
+==============================================================================
+  the seed is restarted with --leave-after-upload-bytes 52428800 (one full copy):
+  it announces stopped and exits once it has uploaded that much AND other
+  peers have advertised every piece.
+  8 fresh leechers start. After the seed has left, 2 still-downloading
+  leechers are killed with SIGKILL, so they cannot announce 'stopped'; the
+  tracker must expire them (no announce for 30 s, reaper every 5 s).
+  The 2 victims are chosen so the 6 survivors together still hold every
+  piece: a piece whose only copies were on killed peers no longer exists
+  anywhere and no protocol could finish then.
+
+  t=  0.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    0/200    0.0%        0.0       0.0  starting
+              p6   B   10.0.2.101    0/200    0.0%        0.0       0.0  starting
+              p12  C   10.0.3.101    0/200    0.0%        0.0       0.0  starting
+              p2   A   10.0.1.102    0/200    0.0%        0.0       0.0  starting
+              p7   B   10.0.2.102    0/200    0.0%        0.0       0.0  starting
+              p13  C   10.0.3.102    0/200    0.0%        0.0       0.0  starting
+              p3   A   10.0.1.103    0/200    0.0%        0.0       0.0  starting
+              p8   B   10.0.2.103    0/200    0.0%        0.0       0.0  starting
+  t=  2.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    1/200    0.5%        0.3       0.0  downloading
+              p6   B   10.0.2.101    3/200    1.5%        0.5       0.3  downloading
+              p12  C   10.0.3.101    1/200    0.5%        0.0       0.3  downloading
+              p2   A   10.0.1.102    3/200    1.5%        0.3       0.5  downloading
+              p7   B   10.0.2.102    2/200    1.0%        0.5       0.0  downloading
+              p13  C   10.0.3.102    0/200    0.0%        0.0       0.0  downloading
+              p3   A   10.0.1.103    6/200    3.0%        1.3       0.3  downloading
+              p8   B   10.0.2.103    1/200    0.5%        0.3       0.0  downloading
+  t=  4.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    4/200    2.0%        1.0       0.0  downloading
+              p6   B   10.0.2.101   10/200    5.0%        1.3       1.3  downloading
+              p12  C   10.0.3.101    6/200    3.0%        0.0       1.6  downloading
+              p2   A   10.0.1.102    6/200    3.0%        0.8       0.8  downloading
+              p7   B   10.0.2.102    6/200    3.0%        1.0       0.5  downloading
+              p13  C   10.0.3.102    8/200    4.0%        0.0       2.1  downloading
+              p3   A   10.0.1.103   16/200    8.0%        2.9       1.3  downloading
+              p8   B   10.0.2.103    7/200    3.5%        0.8       1.0  downloading
+  t=  6.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101    9/200    4.5%        1.6       0.8  downloading
+              p6   B   10.0.2.101   16/200    8.0%        2.1       2.1  downloading
+              p12  C   10.0.3.101   12/200    6.0%        0.0       3.1  downloading
+              p2   A   10.0.1.102   16/200    8.0%        1.6       2.6  downloading
+              p7   B   10.0.2.102   17/200    8.5%        2.1       2.4  downloading
+              p13  C   10.0.3.102   12/200    6.0%        0.0       3.1  downloading
+              p3   A   10.0.1.103   21/200   10.5%        3.9       1.6  downloading
+              p8   B   10.0.2.103   13/200    6.5%        1.6       1.8  downloading
+  t=  8.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   14/200    7.0%        1.6       2.1  downloading
+              p6   B   10.0.2.101   21/200   10.5%        2.6       2.9  downloading
+              p12  C   10.0.3.101   15/200    7.5%        0.0       3.9  downloading
+              p2   A   10.0.1.102   22/200   11.0%        2.1       3.7  downloading
+              p7   B   10.0.2.102   22/200   11.0%        2.6       3.1  downloading
+              p13  C   10.0.3.102   16/200    8.0%        0.0       4.2  downloading
+              p3   A   10.0.1.103   33/200   16.5%        6.0       2.6  downloading
+              p8   B   10.0.2.103   21/200   10.5%        2.1       3.4  downloading
+  t= 10.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   21/200   10.5%        2.1       3.4  downloading
+              p6   B   10.0.2.101   26/200   13.0%        3.1       3.7  downloading
+              p12  C   10.0.3.101   19/200    9.5%        0.0       5.0  downloading
+              p2   A   10.0.1.102   28/200   14.0%        2.6       4.7  downloading
+              p7   B   10.0.2.102   27/200   13.5%        3.1       3.9  downloading
+              p13  C   10.0.3.102   27/200   13.5%        1.3       5.8  downloading
+              p3   A   10.0.1.103   38/200   19.0%        6.3       3.7  downloading
+              p8   B   10.0.2.103   26/200   13.0%        2.4       4.5  downloading
+  t= 12.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   25/200   12.5%        2.4       4.2  downloading
+              p6   B   10.0.2.101   31/200   15.5%        3.7       4.5  downloading
+              p12  C   10.0.3.101   29/200   14.5%        1.0       6.6  downloading
+              p2   A   10.0.1.102   35/200   17.5%        3.1       6.0  downloading
+              p7   B   10.0.2.102   33/200   16.5%        3.7       5.0  downloading
+              p13  C   10.0.3.102   31/200   15.5%        2.1       6.0  downloading
+              p3   A   10.0.1.103   44/200   22.0%        6.8       4.7  downloading
+              p8   B   10.0.2.103   32/200   16.0%        2.6       5.8  downloading
+  t= 14.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   33/200   16.5%        2.6       6.0  downloading
+              p6   B   10.0.2.101   39/200   19.5%        3.9       6.3  downloading
+              p12  C   10.0.3.101   40/200   20.0%        2.9       7.6  downloading
+              p2   A   10.0.1.102   41/200   20.5%        3.4       7.3  downloading
+              p7   B   10.0.2.102   39/200   19.5%        4.2       6.0  downloading
+              p13  C   10.0.3.102   39/200   19.5%        2.9       7.3  downloading
+              p3   A   10.0.1.103   49/200   24.5%        7.3       5.5  downloading
+              p8   B   10.0.2.103   38/200   19.0%        3.1       6.8  downloading
+  t= 16.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   37/200   18.5%        2.9       6.8  downloading
+              p6   B   10.0.2.101   45/200   22.5%        4.2       7.6  downloading
+              p12  C   10.0.3.101   52/200   26.0%        4.7       8.9  downloading
+              p2   A   10.0.1.102   47/200   23.5%        3.7       8.7  downloading
+              p7   B   10.0.2.102   44/200   22.0%        4.7       6.8  downloading
+              p13  C   10.0.3.102   49/200   24.5%        3.9       8.9  downloading
+              p3   A   10.0.1.103   52/200   26.0%        7.6       6.0  downloading
+              p8   B   10.0.2.103   45/200   22.5%        3.4       8.4  downloading
+  t= 18.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   42/200   21.0%        3.1       7.9  downloading
+              p6   B   10.0.2.101   52/200   26.0%        4.7       8.9  downloading
+              p12  C   10.0.3.101   62/200   31.0%        6.6       9.7  downloading
+              p2   A   10.0.1.102   57/200   28.5%        3.9      11.0  downloading
+              p7   B   10.0.2.102   51/200   25.5%        5.2       8.1  downloading
+              p13  C   10.0.3.102   52/200   26.0%        4.5       9.2  downloading
+              p3   A   10.0.1.103   58/200   29.0%        7.9       7.3  downloading
+              p8   B   10.0.2.103   49/200   24.5%        3.7       9.2  downloading
+  t= 20.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   49/200   24.5%        3.4       9.4  downloading
+              p6   B   10.0.2.101   57/200   28.5%        5.0      10.0  downloading
+              p12  C   10.0.3.101   72/200   36.0%        8.4      10.5  downloading
+              p2   A   10.0.1.102   63/200   31.5%        4.2      12.3  downloading
+              p7   B   10.0.2.102   55/200   27.5%        6.0       8.4  downloading
+              p13  C   10.0.3.102   59/200   29.5%        5.0      10.5  downloading
+              p3   A   10.0.1.103   64/200   32.0%        8.4       8.4  downloading
+              p8   B   10.0.2.103   56/200   28.0%        3.9      10.7  downloading
+  t= 22.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   56/200   28.0%        3.9      10.7  downloading
+              p6   B   10.0.2.101   63/200   31.5%        5.5      11.0  downloading
+              p12  C   10.0.3.101   81/200   40.5%        9.7      11.5  downloading
+              p2   A   10.0.1.102   69/200   34.5%        4.7      13.4  downloading
+              p7   B   10.0.2.102   62/200   31.0%        6.8       9.4  downloading
+              p13  C   10.0.3.102   63/200   31.5%        5.2      11.3  downloading
+              p3   A   10.0.1.103   68/200   34.0%        8.7       9.2  downloading
+              p8   B   10.0.2.103   64/200   32.0%        4.5      12.3  downloading
+  t= 24.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   63/200   31.5%        4.2      12.3  downloading
+              p6   B   10.0.2.101   71/200   35.5%        5.8      12.8  downloading
+              p12  C   10.0.3.101   92/200   46.0%       11.3      12.8  downloading
+              p2   A   10.0.1.102   75/200   37.5%        5.2      14.4  downloading
+              p7   B   10.0.2.102   67/200   33.5%        7.3      10.2  downloading
+              p13  C   10.0.3.102   67/200   33.5%        5.8      11.8  downloading
+              p3   A   10.0.1.103   73/200   36.5%        9.2      10.0  downloading
+              p8   B   10.0.2.103   72/200   36.0%        5.0      13.9  downloading
+  t= 26.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   70/200   35.0%        4.7      13.6  downloading
+              p6   B   10.0.2.101   77/200   38.5%        6.3      13.9  downloading
+              p12  C   10.0.3.101  100/200   50.0%       12.6      13.6  downloading
+              p2   A   10.0.1.102   84/200   42.0%        5.8      16.3  downloading
+              p7   B   10.0.2.102   74/200   37.0%        7.9      11.5  downloading
+              p13  C   10.0.3.102   73/200   36.5%        6.6      12.6  downloading
+              p3   A   10.0.1.103   80/200   40.0%        9.7      11.3  downloading
+              p8   B   10.0.2.103   80/200   40.0%        5.5      15.5  downloading
+  t= 30.4 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   76/200   38.0%        5.2      14.7  downloading
+              p6   B   10.0.2.101   82/200   41.0%        6.6      14.9  downloading
+              p12  C   10.0.3.101  106/200   53.0%       13.6      14.2  downloading
+              p2   A   10.0.1.102   88/200   44.0%        6.0      17.0  downloading
+              p7   B   10.0.2.102   79/200   39.5%        8.4      12.3  downloading
+              p13  C   10.0.3.102   77/200   38.5%        6.8      13.4  downloading
+              p3   A   10.0.1.103   84/200   42.0%       10.0      12.1  downloading
+              p8   B   10.0.2.103   86/200   43.0%        5.8      16.8  downloading
+  t= 32.4 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   81/200   40.5%        5.5      15.7  downloading
+              p6   B   10.0.2.101   89/200   44.5%        7.1      16.3  downloading
+              p12  C   10.0.3.101  114/200   57.0%       14.7      15.2  downloading
+              p2   A   10.0.1.102   95/200   47.5%        6.3      18.6  downloading
+              p7   B   10.0.2.102   85/200   42.5%        9.2      13.1  downloading
+              p13  C   10.0.3.102   82/200   41.0%        7.3      14.2  downloading
+              p3   A   10.0.1.103   92/200   46.0%       10.5      13.6  downloading
+              p8   B   10.0.2.103   94/200   47.0%        6.3      18.4  downloading
+  t= 34.4 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   89/200   44.5%        6.0      17.3  downloading
+              p6   B   10.0.2.101   94/200   47.0%        7.6      17.0  downloading
+              p12  C   10.0.3.101  124/200   62.0%       16.3      16.3  downloading
+              p2   A   10.0.1.102  103/200   51.5%        7.1      19.9  downloading
+              p7   B   10.0.2.102   91/200   45.5%       10.0      13.9  downloading
+              p13  C   10.0.3.102   86/200   43.0%        7.9      14.7  downloading
+              p3   A   10.0.1.103   96/200   48.0%       10.7      14.4  downloading
+              p8   B   10.0.2.103  101/200   50.5%        6.8      19.7  downloading
+  t= 36.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101   95/200   47.5%        6.6      18.4  downloading
+              p6   B   10.0.2.101  100/200   50.0%        7.9      18.4  downloading
+              p12  C   10.0.3.101  135/200   67.5%       18.1      17.3  downloading
+              p2   A   10.0.1.102  112/200   56.0%        7.3      22.0  downloading
+              p7   B   10.0.2.102   96/200   48.0%       10.2      14.9  downloading
+              p13  C   10.0.3.102   94/200   47.0%        8.7      16.0  downloading
+              p3   A   10.0.1.103  101/200   50.5%       11.0      15.5  downloading
+              p8   B   10.0.2.103  109/200   54.5%        7.1      21.5  downloading
+  t= 38.5 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  103/200   51.5%        7.1      19.9  downloading
+              p6   B   10.0.2.101  106/200   53.0%        8.1      19.7  downloading
+              p12  C   10.0.3.101  146/200   73.0%       19.9      18.4  downloading
+              p2   A   10.0.1.102  121/200   60.5%        8.1      23.6  downloading
+              p7   B   10.0.2.102  102/200   51.0%       10.7      16.0  downloading
+              p13  C   10.0.3.102   99/200   49.5%        9.2      16.8  downloading
+              p3   A   10.0.1.103  107/200   53.5%       11.5      16.5  downloading
+              p8   B   10.0.2.103  115/200   57.5%        7.3      22.8  downloading
+  t= 40.0 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  downloading
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  downloading
+              p12  C   10.0.3.101  149/200   74.5%       19.9      19.1  downloading
+              p2   A   10.0.1.102  127/200   63.5%        8.4      24.9  downloading
+              p7   B   10.0.2.102  103/200   51.5%       11.0      16.0  downloading
+              p13  C   10.0.3.102  101/200   50.5%        9.4      17.0  downloading
+              p3   A   10.0.1.103  111/200   55.5%       11.8      17.3  downloading
+              p8   B   10.0.2.103  122/200   61.0%        7.9      24.1  downloading
+
+  seed exited at t=40.0 s: {'reason': 'upload_limit', 'uploaded': 84148224, 'pieces_confirmed': 200}
+  SIGKILL -> p1, p6 (pieces held: p1 108, p6 111); survivors jointly hold all 200 pieces
+  GET http://10.0.1.10:8000/debug/state  (right after the kill: victims still listed)
+    info_hash 282f4d13a12a1ee5...  complete 0  incomplete 8  downloaded 16
+      6f50f4c388ca...  10.0.1.101  port 6881  left 30146560  last_seen 6.7 s ago
+      1d1dfa063458...  10.0.1.102  port 6881  left 26738688  last_seen 6.7 s ago
+      48fbdf3f0684...  10.0.1.103  port 6881  left 27787264  last_seen 6.8 s ago
+      58e0d999175c...  10.0.2.101  port 6881  left 28311552  last_seen 6.8 s ago
+      6261d4133342...  10.0.2.102  port 6881  left 29622272  last_seen 6.8 s ago
+      ef53c3ff11c8...  10.0.2.103  port 6881  left 26738688  last_seen 6.7 s ago
+      59f3eeb43518...  10.0.3.101  port 6881  left 21495808  last_seen 6.7 s ago
+      21f03b76258e...  10.0.3.102  port 6881  left 30408704  last_seen 6.8 s ago
+  t= 40.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  149/200   74.5%       19.9      19.1  downloading
+              p2   A   10.0.1.102  127/200   63.5%        8.4      24.9  downloading
+              p7   B   10.0.2.102  104/200   52.0%       11.0      16.3  downloading
+              p13  C   10.0.3.102  101/200   50.5%        9.4      17.0  downloading
+              p3   A   10.0.1.103  111/200   55.5%       11.8      17.3  downloading
+              p8   B   10.0.2.103  122/200   61.0%        7.9      24.1  downloading
+  t= 42.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  155/200   77.5%       19.9      20.7  downloading
+              p2   A   10.0.1.102  132/200   66.0%        8.4      26.2  downloading
+              p7   B   10.0.2.102  108/200   54.0%       11.0      17.3  downloading
+              p13  C   10.0.3.102  106/200   53.0%        9.4      18.4  downloading
+              p3   A   10.0.1.103  115/200   57.5%       11.8      18.4  downloading
+              p8   B   10.0.2.103  125/200   62.5%        7.9      24.9  downloading
+  t= 44.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  158/200   79.0%       19.9      21.5  downloading
+              p2   A   10.0.1.102  136/200   68.0%        8.4      27.3  downloading
+              p7   B   10.0.2.102  114/200   57.0%       11.0      18.9  downloading
+              p13  C   10.0.3.102  110/200   55.0%        9.4      19.4  downloading
+              p3   A   10.0.1.103  121/200   60.5%       11.8      19.9  downloading
+              p8   B   10.0.2.103  130/200   65.0%        7.9      26.2  downloading
+  t= 46.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  164/200   82.0%       19.9      23.1  downloading
+              p2   A   10.0.1.102  140/200   70.0%        8.4      28.3  downloading
+              p7   B   10.0.2.102  118/200   59.0%       11.0      19.9  downloading
+              p13  C   10.0.3.102  113/200   56.5%        9.4      20.2  downloading
+              p3   A   10.0.1.103  125/200   62.5%       11.8      21.0  downloading
+              p8   B   10.0.2.103  134/200   67.0%        7.9      27.3  downloading
+  t= 48.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  167/200   83.5%       19.9      23.9  downloading
+              p2   A   10.0.1.102  144/200   72.0%        8.4      29.4  downloading
+              p7   B   10.0.2.102  123/200   61.5%       11.0      21.2  downloading
+              p13  C   10.0.3.102  117/200   58.5%        9.4      21.2  downloading
+              p3   A   10.0.1.103  130/200   65.0%       11.8      22.3  downloading
+              p8   B   10.0.2.103  138/200   69.0%        7.9      28.3  downloading
+  t= 50.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  171/200   85.5%       19.9      24.9  downloading
+              p2   A   10.0.1.102  148/200   74.0%        8.4      30.4  downloading
+              p7   B   10.0.2.102  128/200   64.0%       11.0      22.5  downloading
+              p13  C   10.0.3.102  123/200   61.5%        9.4      22.8  downloading
+              p3   A   10.0.1.103  135/200   67.5%       11.8      23.6  downloading
+              p8   B   10.0.2.103  143/200   71.5%        7.9      29.6  downloading
+  t= 52.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  176/200   88.0%       19.9      26.2  downloading
+              p2   A   10.0.1.102  153/200   76.5%        8.4      31.7  downloading
+              p7   B   10.0.2.102  132/200   66.0%       11.0      23.6  downloading
+              p13  C   10.0.3.102  126/200   63.0%        9.4      23.6  downloading
+              p3   A   10.0.1.103  139/200   69.5%       11.8      24.6  downloading
+              p8   B   10.0.2.103  147/200   73.5%        7.9      30.7  downloading
+  t= 54.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  183/200   91.5%       19.9      28.0  downloading
+              p2   A   10.0.1.102  157/200   78.5%        8.4      32.8  downloading
+              p7   B   10.0.2.102  137/200   68.5%       11.0      24.9  downloading
+              p13  C   10.0.3.102  131/200   65.5%        9.4      24.9  downloading
+              p3   A   10.0.1.103  145/200   72.5%       11.8      26.2  downloading
+              p8   B   10.0.2.103  151/200   75.5%        7.9      31.7  downloading
+  t= 56.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  186/200   93.0%       19.9      28.8  downloading
+              p2   A   10.0.1.102  159/200   79.5%        8.4      33.3  downloading
+              p7   B   10.0.2.102  141/200   70.5%       11.0      26.0  downloading
+              p13  C   10.0.3.102  135/200   67.5%        9.4      26.0  downloading
+              p3   A   10.0.1.103  150/200   75.0%       11.8      27.5  downloading
+              p8   B   10.0.2.103  155/200   77.5%        7.9      32.8  downloading
+  t= 58.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  191/200   95.5%       19.9      30.1  downloading
+              p2   A   10.0.1.102  165/200   82.5%        8.4      34.9  downloading
+              p7   B   10.0.2.102  146/200   73.0%       11.0      27.3  downloading
+              p13  C   10.0.3.102  139/200   69.5%        9.4      27.0  downloading
+              p3   A   10.0.1.103  153/200   76.5%       11.8      28.3  downloading
+              p8   B   10.0.2.103  160/200   80.0%        7.9      34.1  downloading
+  t= 60.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  195/200   97.5%       19.9      31.2  downloading
+              p2   A   10.0.1.102  170/200   85.0%        8.4      36.2  downloading
+              p7   B   10.0.2.102  150/200   75.0%       11.0      28.3  downloading
+              p13  C   10.0.3.102  145/200   72.5%        9.4      28.6  downloading
+              p3   A   10.0.1.103  159/200   79.5%       11.8      29.9  downloading
+              p8   B   10.0.2.103  162/200   81.0%        7.9      34.6  downloading
+  t= 62.2 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  173/200   86.5%        8.4      37.0  downloading
+              p7   B   10.0.2.102  156/200   78.0%       11.0      29.9  downloading
+              p13  C   10.0.3.102  149/200   74.5%        9.4      29.6  downloading
+              p3   A   10.0.1.103  164/200   82.0%       11.8      31.2  downloading
+              p8   B   10.0.2.103  168/200   84.0%        7.9      36.2  downloading
+  t= 65.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  175/200   87.5%        8.4      37.5  downloading
+              p7   B   10.0.2.102  157/200   78.5%       11.0      30.1  downloading
+              p13  C   10.0.3.102  152/200   76.0%        9.4      30.4  downloading
+              p3   A   10.0.1.103  166/200   83.0%       11.8      31.7  downloading
+              p8   B   10.0.2.103  168/200   84.0%        7.9      36.2  downloading
+  t= 67.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  180/200   90.0%        8.4      38.8  downloading
+              p7   B   10.0.2.102  162/200   81.0%       11.0      31.5  downloading
+              p13  C   10.0.3.102  155/200   77.5%        9.4      31.2  downloading
+              p3   A   10.0.1.103  170/200   85.0%       11.8      32.8  downloading
+              p8   B   10.0.2.103  174/200   87.0%        7.9      37.7  downloading
+  tracker log: {"event": "expire", "info_hash": "282f4d13a12a1ee5912ad64e8848002a37c91b020af30c3edb6bf3bb75ae7369", "ip": "10.0.1.101", "n_peers_returned": null, "node": "tracker", "peer_id": "6f50f4c388caf13045b381c0c16557210affd7f6", "ts": 1792321555.701788}
+  tracker log: {"event": "expire", "info_hash": "282f4d13a12a1ee5912ad64e8848002a37c91b020af30c3edb6bf3bb75ae7369", "ip": "10.0.2.101", "n_peers_returned": null, "node": "tracker", "peer_id": "58e0d999175c635e4ddf082d4773ee4ed130e7eb", "ts": 1792321555.701868}
+  t= 69.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  185/200   92.5%        8.4      40.1  downloading
+              p7   B   10.0.2.102  168/200   84.0%       11.0      33.0  downloading
+              p13  C   10.0.3.102  161/200   80.5%        9.4      32.8  downloading
+              p3   A   10.0.1.103  176/200   88.0%       11.8      34.3  downloading
+              p8   B   10.0.2.103  180/200   90.0%        7.9      39.3  downloading
+  t= 71.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  192/200   96.0%        8.4      41.9  downloading
+              p7   B   10.0.2.102  173/200   86.5%       11.0      34.3  downloading
+              p13  C   10.0.3.102  165/200   82.5%        9.4      33.8  downloading
+              p3   A   10.0.1.103  181/200   90.5%       11.8      35.7  downloading
+              p8   B   10.0.2.103  185/200   92.5%        7.9      40.6  downloading
+  t= 73.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  197/200   98.5%        8.4      43.3  downloading
+              p7   B   10.0.2.102  179/200   89.5%       11.0      35.9  downloading
+              p13  C   10.0.3.102  170/200   85.0%        9.4      35.1  downloading
+              p3   A   10.0.1.103  187/200   93.5%       11.8      37.2  downloading
+              p8   B   10.0.2.103  190/200   95.0%        7.9      41.9  downloading
+  t= 75.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  200/200  100.0%        8.4      44.0  complete ok=True
+              p7   B   10.0.2.102  185/200   92.5%       11.0      37.5  downloading
+              p13  C   10.0.3.102  176/200   88.0%        9.4      36.7  downloading
+              p3   A   10.0.1.103  191/200   95.5%       11.8      38.3  downloading
+              p8   B   10.0.2.103  197/200   98.5%        7.9      43.8  downloading
+  t= 77.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  200/200  100.0%        8.4      44.0  complete ok=True
+              p7   B   10.0.2.102  195/200   97.5%       11.0      40.1  downloading
+              p13  C   10.0.3.102  185/200   92.5%        9.4      39.1  downloading
+              p3   A   10.0.1.103  198/200   99.0%       11.8      40.1  downloading
+              p8   B   10.0.2.103  200/200  100.0%        7.9      44.6  complete ok=True
+  t= 79.6 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  200/200  100.0%        8.4      44.0  complete ok=True
+              p7   B   10.0.2.102  200/200  100.0%       11.0      41.4  complete ok=True
+              p13  C   10.0.3.102  199/200   99.5%        9.4      42.7  downloading
+              p3   A   10.0.1.103  200/200  100.0%       11.8      40.6  complete ok=True
+              p8   B   10.0.2.103  200/200  100.0%        7.9      44.6  complete ok=True
+  t= 80.1 s   peer LAN ip           pieces  % done    seed MB  peers MB  state
+              p1   A   10.0.1.101  108/200   54.0%        7.3      21.0  KILLED
+              p6   B   10.0.2.101  111/200   55.5%        8.4      20.7  KILLED
+              p12  C   10.0.3.101  200/200  100.0%       19.9      32.5  complete ok=True
+              p2   A   10.0.1.102  200/200  100.0%        8.4      44.0  complete ok=True
+              p7   B   10.0.2.102  200/200  100.0%       11.0      41.4  complete ok=True
+              p13  C   10.0.3.102  200/200  100.0%        9.4      43.0  complete ok=True
+              p3   A   10.0.1.103  200/200  100.0%       11.8      40.6  complete ok=True
+              p8   B   10.0.2.103  200/200  100.0%        7.9      44.6  complete ok=True
+
+  both victims expired 28.4 s after the kill
+  GET http://10.0.1.10:8000/debug/state  (after expiry: victims gone)
+    info_hash 282f4d13a12a1ee5...  complete 6  incomplete 0  downloaded 22
+      1d1dfa063458...  10.0.1.102  port 6881  left 0         last_seen 3.6 s ago
+      48fbdf3f0684...  10.0.1.103  port 6881  left 0         last_seen 1.4 s ago
+      6261d4133342...  10.0.2.102  port 6881  left 0         last_seen 1.1 s ago
+      ef53c3ff11c8...  10.0.2.103  port 6881  left 0         last_seen 3.4 s ago
+      59f3eeb43518...  10.0.3.101  port 6881  left 0         last_seen 3.5 s ago
+      21f03b76258e...  10.0.3.102  port 6881  left 0         last_seen 0.5 s ago
+  survivors p12 p2 p7 p13 p3 p8: all complete, ok=true (distribution time 79.5 s)
+
+==============================================================================
+ STEP 7/8  sha256sum of every output against the original
+==============================================================================
+  steps 4, 5 and the 6 churn survivors (the killed victims' partial files are
+  not outputs and are left out)
+
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  data/file50.bin  (original)
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p1/file50.bin          step4 p1     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p6/file50.bin          step4 p6     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p12/file50.bin         step4 p12    MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p2/file50.bin          step4 p2     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p7/file50.bin          step4 p7     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p13/file50.bin         step4 p13    MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p3/file50.bin          step4 p3     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s4/p8/file50.bin          step4 p8     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p1/file50.bin          step5 p1     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p6/file50.bin          step5 p6     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p12/file50.bin         step5 p12    MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p2/file50.bin          step5 p2     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p7/file50.bin          step5 p7     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p13/file50.bin         step5 p13    MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p3/file50.bin          step5 p3     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s5/p8/file50.bin          step5 p8     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s6/p12/file50.bin         step6 p12    MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s6/p2/file50.bin          step6 p2     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s6/p7/file50.bin          step6 p7     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s6/p13/file50.bin         step6 p13    MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s6/p3/file50.bin          step6 p3     MATCH
+  d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0  /tmp/p2p/s6/p8/file50.bin          step6 p8     MATCH
+
+  22 outputs, 0 mismatches
+
+==============================================================================
+ STEP 8/8  Client-server baseline with the same 8 leechers
+==============================================================================
+  the p2p seed stops; cs_server serves the file over HTTP from 10.0.1.20:8080 and the
+  same 8 hosts download it with cs_client (no tracker, no peer uploads)
+
+  t=  0.0 s  p1   0.0 MB  p6   0.0 MB  p12   0.0 MB  p2   0.0 MB  p7   0.0 MB  p13   0.0 MB  p3   0.0 MB  p8   0.0 MB
+  t=  2.0 s  p1   0.0 MB  p6   0.0 MB  p12   0.0 MB  p2   0.0 MB  p7   0.0 MB  p13   0.0 MB  p3   0.0 MB  p8   0.0 MB
+  t=  4.0 s  p1   0.0 MB  p6   1.0 MB  p12   0.0 MB  p2   1.0 MB  p7   0.0 MB  p13   0.0 MB  p3   1.0 MB  p8   1.0 MB
+  t=  6.0 s  p1   1.0 MB  p6   2.1 MB  p12   1.0 MB  p2   1.0 MB  p7   1.0 MB  p13   0.0 MB  p3   1.0 MB  p8   2.1 MB
+  t=  8.0 s  p1   1.0 MB  p6   3.1 MB  p12   2.1 MB  p2   1.0 MB  p7   1.0 MB  p13   1.0 MB  p3   1.0 MB  p8   3.1 MB
+  t= 10.0 s  p1   1.0 MB  p6   4.2 MB  p12   3.1 MB  p2   2.1 MB  p7   2.1 MB  p13   1.0 MB  p3   1.0 MB  p8   4.2 MB
+  t= 12.0 s  p1   2.1 MB  p6   5.2 MB  p12   4.2 MB  p2   2.1 MB  p7   3.1 MB  p13   1.0 MB  p3   2.1 MB  p8   5.2 MB
+  t= 14.0 s  p1   2.1 MB  p6   5.2 MB  p12   5.2 MB  p2   2.1 MB  p7   4.2 MB  p13   2.1 MB  p3   2.1 MB  p8   6.3 MB
+  t= 18.9 s  p1   3.1 MB  p6   5.2 MB  p12   6.3 MB  p2   2.1 MB  p7   5.2 MB  p13   2.1 MB  p3   2.1 MB  p8   7.3 MB
+  t= 20.9 s  p1   3.1 MB  p6   5.2 MB  p12   7.3 MB  p2   3.1 MB  p7   5.2 MB  p13   3.1 MB  p3   3.1 MB  p8   8.4 MB
+  t= 22.9 s  p1   3.1 MB  p6   5.2 MB  p12   8.4 MB  p2   3.1 MB  p7   5.2 MB  p13   4.2 MB  p3   3.1 MB  p8   9.4 MB
+  t= 24.9 s  p1   4.2 MB  p6   6.3 MB  p12   9.4 MB  p2   3.1 MB  p7   6.3 MB  p13   5.2 MB  p3   3.1 MB  p8  10.5 MB
+  t= 26.9 s  p1   4.2 MB  p6   7.3 MB  p12  10.5 MB  p2   3.1 MB  p7   6.3 MB  p13   5.2 MB  p3   4.2 MB  p8  11.5 MB
+  t= 28.9 s  p1   5.2 MB  p6   7.3 MB  p12  11.5 MB  p2   4.2 MB  p7   6.3 MB  p13   6.3 MB  p3   4.2 MB  p8  12.6 MB
+  t= 30.9 s  p1   5.2 MB  p6   8.4 MB  p12  11.5 MB  p2   4.2 MB  p7   7.3 MB  p13   6.3 MB  p3   5.2 MB  p8  13.6 MB
+  t= 32.9 s  p1   6.3 MB  p6   8.4 MB  p12  12.6 MB  p2   5.2 MB  p7   7.3 MB  p13   7.3 MB  p3   5.2 MB  p8  14.7 MB
+  t= 34.9 s  p1   6.3 MB  p6   9.4 MB  p12  13.6 MB  p2   5.2 MB  p7   7.3 MB  p13   7.3 MB  p3   6.3 MB  p8  15.7 MB
+  t= 36.9 s  p1   6.3 MB  p6  10.5 MB  p12  14.7 MB  p2   5.2 MB  p7   7.3 MB  p13   7.3 MB  p3   6.3 MB  p8  16.8 MB
+  t= 38.9 s  p1   7.3 MB  p6  11.5 MB  p12  15.7 MB  p2   5.2 MB  p7   8.4 MB  p13   7.3 MB  p3   7.3 MB  p8  17.8 MB
+  t= 40.9 s  p1   7.3 MB  p6  12.6 MB  p12  16.8 MB  p2   6.3 MB  p7   8.4 MB  p13   7.3 MB  p3   8.4 MB  p8  18.9 MB
+  t= 43.0 s  p1   8.4 MB  p6  13.6 MB  p12  17.8 MB  p2   6.3 MB  p7   8.4 MB  p13   8.4 MB  p3   8.4 MB  p8  19.9 MB
+  t= 45.0 s  p1   8.4 MB  p6  14.7 MB  p12  18.9 MB  p2   6.3 MB  p7   8.4 MB  p13   8.4 MB  p3   8.4 MB  p8  21.0 MB
+  t= 47.0 s  p1   9.4 MB  p6  15.7 MB  p12  19.9 MB  p2   6.3 MB  p7   9.4 MB  p13   8.4 MB  p3   8.4 MB  p8  22.0 MB
+  t= 49.0 s  p1   9.4 MB  p6  16.8 MB  p12  21.0 MB  p2   6.3 MB  p7   9.4 MB  p13   9.4 MB  p3   9.4 MB  p8  23.1 MB
+  t= 51.0 s  p1   9.4 MB  p6  17.8 MB  p12  22.0 MB  p2   7.3 MB  p7  10.5 MB  p13   9.4 MB  p3   9.4 MB  p8  24.1 MB
+  t= 54.4 s  p1  10.5 MB  p6  17.8 MB  p12  22.0 MB  p2   7.3 MB  p7  10.5 MB  p13   9.4 MB  p3  10.5 MB  p8  24.1 MB
+  t= 56.4 s  p1  10.5 MB  p6  17.8 MB  p12  23.1 MB  p2   7.3 MB  p7  11.5 MB  p13  10.5 MB  p3  10.5 MB  p8  25.2 MB
+  t= 58.4 s  p1  10.5 MB  p6  18.9 MB  p12  24.1 MB  p2   8.4 MB  p7  11.5 MB  p13  10.5 MB  p3  11.5 MB  p8  26.2 MB
+  t= 60.4 s  p1  11.5 MB  p6  18.9 MB  p12  25.2 MB  p2   8.4 MB  p7  11.5 MB  p13  10.5 MB  p3  11.5 MB  p8  27.3 MB
+  t= 62.4 s  p1  12.6 MB  p6  19.9 MB  p12  26.2 MB  p2   8.4 MB  p7  11.5 MB  p13  10.5 MB  p3  12.6 MB  p8  28.3 MB
+  t= 64.4 s  p1  12.6 MB  p6  21.0 MB  p12  27.3 MB  p2   8.4 MB  p7  12.6 MB  p13  11.5 MB  p3  12.6 MB  p8  29.4 MB
+  t= 66.4 s  p1  12.6 MB  p6  22.0 MB  p12  28.3 MB  p2   9.4 MB  p7  12.6 MB  p13  12.6 MB  p3  12.6 MB  p8  30.4 MB
+  t= 68.4 s  p1  13.6 MB  p6  22.0 MB  p12  29.4 MB  p2   9.4 MB  p7  12.6 MB  p13  12.6 MB  p3  13.6 MB  p8  31.5 MB
+  t= 70.4 s  p1  13.6 MB  p6  22.0 MB  p12  30.4 MB  p2  10.5 MB  p7  12.6 MB  p13  12.6 MB  p3  14.7 MB  p8  31.5 MB
+  t= 72.4 s  p1  14.7 MB  p6  23.1 MB  p12  31.5 MB  p2  10.5 MB  p7  13.6 MB  p13  13.6 MB  p3  15.7 MB  p8  32.5 MB
+  t= 74.4 s  p1  15.7 MB  p6  24.1 MB  p12  32.5 MB  p2  10.5 MB  p7  13.6 MB  p13  13.6 MB  p3  15.7 MB  p8  32.5 MB
+  t= 76.4 s  p1  15.7 MB  p6  25.2 MB  p12  33.6 MB  p2  10.5 MB  p7  13.6 MB  p13  14.7 MB  p3  15.7 MB  p8  33.6 MB
+  t= 78.4 s  p1  16.8 MB  p6  26.2 MB  p12  34.6 MB  p2  11.5 MB  p7  14.7 MB  p13  14.7 MB  p3  16.8 MB  p8  34.6 MB
+  t= 80.4 s  p1  16.8 MB  p6  27.3 MB  p12  35.7 MB  p2  11.5 MB  p7  15.7 MB  p13  15.7 MB  p3  16.8 MB  p8  34.6 MB
+  t= 82.4 s  p1  17.8 MB  p6  28.3 MB  p12  36.7 MB  p2  11.5 MB  p7  15.7 MB  p13  15.7 MB  p3  17.8 MB  p8  34.6 MB
+  t= 84.4 s  p1  17.8 MB  p6  29.4 MB  p12  37.7 MB  p2  11.5 MB  p7  16.8 MB  p13  15.7 MB  p3  17.8 MB  p8  35.7 MB
+  t= 89.3 s  p1  18.9 MB  p6  30.4 MB  p12  38.8 MB  p2  12.6 MB  p7  16.8 MB  p13  16.8 MB  p3  18.9 MB  p8  36.7 MB
+  t= 91.3 s  p1  18.9 MB  p6  31.5 MB  p12  39.8 MB  p2  12.6 MB  p7  17.8 MB  p13  16.8 MB  p3  18.9 MB  p8  36.7 MB
+  t= 93.3 s  p1  18.9 MB  p6  32.5 MB  p12  40.9 MB  p2  12.6 MB  p7  17.8 MB  p13  17.8 MB  p3  19.9 MB  p8  37.7 MB
+  t= 95.3 s  p1  19.9 MB  p6  33.6 MB  p12  41.9 MB  p2  13.6 MB  p7  18.9 MB  p13  17.8 MB  p3  19.9 MB  p8  37.7 MB
+  t= 97.3 s  p1  19.9 MB  p6  33.6 MB  p12  43.0 MB  p2  13.6 MB  p7  18.9 MB  p13  18.9 MB  p3  21.0 MB  p8  38.8 MB
+  t= 99.3 s  p1  21.0 MB  p6  34.6 MB  p12  43.0 MB  p2  14.7 MB  p7  18.9 MB  p13  18.9 MB  p3  21.0 MB  p8  38.8 MB
+  t=101.3 s  p1  21.0 MB  p6  35.7 MB  p12  44.0 MB  p2  14.7 MB  p7  19.9 MB  p13  19.9 MB  p3  22.0 MB  p8  39.8 MB
+  t=103.3 s  p1  22.0 MB  p6  36.7 MB  p12  45.1 MB  p2  14.7 MB  p7  19.9 MB  p13  19.9 MB  p3  22.0 MB  p8  39.8 MB
+  t=105.3 s  p1  23.1 MB  p6  37.7 MB  p12  46.1 MB  p2  15.7 MB  p7  19.9 MB  p13  21.0 MB  p3  23.1 MB  p8  40.9 MB
+  t=107.3 s  p1  23.1 MB  p6  38.8 MB  p12  47.2 MB  p2  15.7 MB  p7  21.0 MB  p13  21.0 MB  p3  23.1 MB  p8  41.9 MB
+  t=109.3 s  p1  23.1 MB  p6  39.8 MB  p12  48.2 MB  p2  15.7 MB  p7  21.0 MB  p13  21.0 MB  p3  23.1 MB  p8  43.0 MB
+  t=111.3 s  p1  24.1 MB  p6  40.9 MB  p12  49.3 MB  p2  15.7 MB  p7  22.0 MB  p13  22.0 MB  p3  24.1 MB  p8  43.0 MB
+  t=113.3 s  p1  25.2 MB  p6  41.9 MB  p12  50.3 MB  p2  16.8 MB  p7  22.0 MB  p13  22.0 MB  p3  24.1 MB  p8  43.0 MB
+  t=115.3 s  p1  26.2 MB  p6  43.0 MB  p12  51.4 MB  p2  16.8 MB  p7  22.0 MB  p13  23.1 MB  p3  25.2 MB  p8  44.0 MB
+  t=117.3 s  p1  26.2 MB  p6  44.0 MB  p12  52.4 MB*  p2  16.8 MB  p7  23.1 MB  p13  23.1 MB  p3  26.2 MB  p8  44.0 MB
+  t=119.3 s  p1  26.2 MB  p6  45.1 MB  p12  52.4 MB*  p2  17.8 MB  p7  23.1 MB  p13  24.1 MB  p3  26.2 MB  p8  45.1 MB
+  t=121.4 s  p1  27.3 MB  p6  46.1 MB  p12  52.4 MB*  p2  17.8 MB  p7  24.1 MB  p13  25.2 MB  p3  27.3 MB  p8  45.1 MB
+  t=124.8 s  p1  27.3 MB  p6  46.1 MB  p12  52.4 MB*  p2  18.9 MB  p7  24.1 MB  p13  25.2 MB  p3  27.3 MB  p8  45.1 MB
+  t=126.8 s  p1  28.3 MB  p6  47.2 MB  p12  52.4 MB*  p2  18.9 MB  p7  24.1 MB  p13  26.2 MB  p3  27.3 MB  p8  46.1 MB
+  t=128.8 s  p1  29.4 MB  p6  48.2 MB  p12  52.4 MB*  p2  19.9 MB  p7  25.2 MB  p13  27.3 MB  p3  27.3 MB  p8  46.1 MB
+  t=130.8 s  p1  29.4 MB  p6  49.3 MB  p12  52.4 MB*  p2  19.9 MB  p7  25.2 MB  p13  28.3 MB  p3  28.3 MB  p8  47.2 MB
+  t=132.8 s  p1  30.4 MB  p6  50.3 MB  p12  52.4 MB*  p2  19.9 MB  p7  25.2 MB  p13  28.3 MB  p3  29.4 MB  p8  48.2 MB
+  t=134.8 s  p1  31.5 MB  p6  51.4 MB  p12  52.4 MB*  p2  21.0 MB  p7  26.2 MB  p13  29.4 MB  p3  29.4 MB  p8  49.3 MB
+  t=136.8 s  p1  31.5 MB  p6  52.4 MB*  p12  52.4 MB*  p2  21.0 MB  p7  26.2 MB  p13  30.4 MB  p3  30.4 MB  p8  50.3 MB
+  t=138.8 s  p1  32.5 MB  p6  52.4 MB*  p12  52.4 MB*  p2  22.0 MB  p7  27.3 MB  p13  31.5 MB  p3  31.5 MB  p8  50.3 MB
+  t=140.8 s  p1  33.6 MB  p6  52.4 MB*  p12  52.4 MB*  p2  23.1 MB  p7  28.3 MB  p13  32.5 MB  p3  32.5 MB  p8  51.4 MB
+  t=142.8 s  p1  34.6 MB  p6  52.4 MB*  p12  52.4 MB*  p2  24.1 MB  p7  28.3 MB  p13  32.5 MB  p3  33.6 MB  p8  52.4 MB*
+  t=144.8 s  p1  35.7 MB  p6  52.4 MB*  p12  52.4 MB*  p2  24.1 MB  p7  29.4 MB  p13  33.6 MB  p3  34.6 MB  p8  52.4 MB*
+  t=146.8 s  p1  35.7 MB  p6  52.4 MB*  p12  52.4 MB*  p2  25.2 MB  p7  30.4 MB  p13  34.6 MB  p3  35.7 MB  p8  52.4 MB*
+  t=148.8 s  p1  36.7 MB  p6  52.4 MB*  p12  52.4 MB*  p2  26.2 MB  p7  31.5 MB  p13  36.7 MB  p3  36.7 MB  p8  52.4 MB*
+  t=150.8 s  p1  37.7 MB  p6  52.4 MB*  p12  52.4 MB*  p2  27.3 MB  p7  31.5 MB  p13  36.7 MB  p3  37.7 MB  p8  52.4 MB*
+  t=152.8 s  p1  37.7 MB  p6  52.4 MB*  p12  52.4 MB*  p2  28.3 MB  p7  32.5 MB  p13  38.8 MB  p3  38.8 MB  p8  52.4 MB*
+  t=154.8 s  p1  38.8 MB  p6  52.4 MB*  p12  52.4 MB*  p2  29.4 MB  p7  32.5 MB  p13  38.8 MB  p3  40.9 MB  p8  52.4 MB*
+  t=159.7 s  p1  39.8 MB  p6  52.4 MB*  p12  52.4 MB*  p2  29.4 MB  p7  33.6 MB  p13  40.9 MB  p3  40.9 MB  p8  52.4 MB*
+  t=161.7 s  p1  40.9 MB  p6  52.4 MB*  p12  52.4 MB*  p2  31.5 MB  p7  34.6 MB  p13  40.9 MB  p3  41.9 MB  p8  52.4 MB*
+  t=163.7 s  p1  41.9 MB  p6  52.4 MB*  p12  52.4 MB*  p2  32.5 MB  p7  35.7 MB  p13  41.9 MB  p3  43.0 MB  p8  52.4 MB*
+  t=165.7 s  p1  43.0 MB  p6  52.4 MB*  p12  52.4 MB*  p2  33.6 MB  p7  36.7 MB  p13  43.0 MB  p3  44.0 MB  p8  52.4 MB*
+  t=167.7 s  p1  45.1 MB  p6  52.4 MB*  p12  52.4 MB*  p2  34.6 MB  p7  37.7 MB  p13  44.0 MB  p3  44.0 MB  p8  52.4 MB*
+  t=169.7 s  p1  45.1 MB  p6  52.4 MB*  p12  52.4 MB*  p2  35.7 MB  p7  38.8 MB  p13  45.1 MB  p3  45.1 MB  p8  52.4 MB*
+  t=171.7 s  p1  47.2 MB  p6  52.4 MB*  p12  52.4 MB*  p2  36.7 MB  p7  39.8 MB  p13  45.1 MB  p3  46.1 MB  p8  52.4 MB*
+  t=173.7 s  p1  48.2 MB  p6  52.4 MB*  p12  52.4 MB*  p2  37.7 MB  p7  39.8 MB  p13  47.2 MB  p3  47.2 MB  p8  52.4 MB*
+  t=175.7 s  p1  49.3 MB  p6  52.4 MB*  p12  52.4 MB*  p2  38.8 MB  p7  40.9 MB  p13  48.2 MB  p3  48.2 MB  p8  52.4 MB*
+  t=177.7 s  p1  49.3 MB  p6  52.4 MB*  p12  52.4 MB*  p2  38.8 MB  p7  41.9 MB  p13  48.2 MB  p3  49.3 MB  p8  52.4 MB*
+  t=179.7 s  p1  51.4 MB  p6  52.4 MB*  p12  52.4 MB*  p2  40.9 MB  p7  41.9 MB  p13  49.3 MB  p3  50.3 MB  p8  52.4 MB*
+  t=181.7 s  p1  52.4 MB*  p6  52.4 MB*  p12  52.4 MB*  p2  41.9 MB  p7  44.0 MB  p13  50.3 MB  p3  51.4 MB  p8  52.4 MB*
+  t=183.7 s  p1  52.4 MB*  p6  52.4 MB*  p12  52.4 MB*  p2  43.0 MB  p7  45.1 MB  p13  51.4 MB  p3  52.4 MB*  p8  52.4 MB*
+  t=185.7 s  p1  52.4 MB*  p6  52.4 MB*  p12  52.4 MB*  p2  45.1 MB  p7  47.2 MB  p13  52.4 MB*  p3  52.4 MB*  p8  52.4 MB*
+  t=187.7 s  p1  52.4 MB*  p6  52.4 MB*  p12  52.4 MB*  p2  48.2 MB  p7  49.3 MB  p13  52.4 MB*  p3  52.4 MB*  p8  52.4 MB*
+  t=189.7 s  p1  52.4 MB*  p6  52.4 MB*  p12  52.4 MB*  p2  50.3 MB  p7  51.4 MB  p13  52.4 MB*  p3  52.4 MB*  p8  52.4 MB*
+  t=190.7 s  p1  52.4 MB*  p6  52.4 MB*  p12  52.4 MB*  p2  52.4 MB*  p7  52.4 MB*  p13  52.4 MB*  p3  52.4 MB*  p8  52.4 MB*
+
+  N = 8                measured      K&R bound    ratio
+  client-server         190.5 s        167.8 s     1.14
+  p2p (step 4)           68.5 s         55.9 s     1.22
+  p2p was 2.78x faster than client-server
+
+==============================================================================
+ SUMMARY
+==============================================================================
+  p2p dist 68.5 s | cs dist 190.5 s
+  integrity: 24 hash_fail, 8 ban, 0 corrupt outputs -> PASS
+  churn: victims ['p1', 'p6'], expired 2, survivors all ok -> PASS
+  sha256: 22 outputs, 0 mismatches
+logs: /mnt/c/Users/SMawahidH/Downloads/CN_Project/p2p-swarm/results/demo/demo_20261018_160213
+transcript: /mnt/c/Users/SMawahidH/Downloads/CN_Project/p2p-swarm/results/demo/demo_20261018_160213.log

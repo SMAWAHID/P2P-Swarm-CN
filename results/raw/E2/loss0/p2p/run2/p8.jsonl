@@ -1,0 +1,387 @@
+{"ts": 1792325377.2123148, "node": "p8", "event": "start", "role": "leecher", "ip": null, "port": 6881, "peer_id": "54204a19eadb4e73baa09f0437dfc9a24f9d3891", "rng_seed": 2130865399, "info_hash": "282f4d13a12a1ee5912ad64e8848002a37c91b020af30c3edb6bf3bb75ae7369", "num_pieces": 200, "size": 52428800}
+{"ts": 1792325377.2124233, "node": "p8", "event": "announce_sent", "announce_event": "started", "uploaded": 0, "downloaded": 0, "left": 52428800}
+{"ts": 1792325377.2199266, "node": "p8", "event": "announce_recv", "announce_event": "started", "latency_ms": 4.866, "n_peers": 4, "interval": 10, "status": 200}
+{"ts": 1792325377.2208085, "node": "p8", "event": "conn_open", "ip": "10.0.1.101", "port": 6881, "direction": "out"}
+{"ts": 1792325377.2209373, "node": "p8", "event": "conn_open", "ip": "10.0.1.102", "port": 6881, "direction": "out"}
+{"ts": 1792325377.2211223, "node": "p8", "event": "handshake_ok", "ip": "10.0.1.101", "port": 6881, "peer_id": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "direction": "out"}
+{"ts": 1792325377.2211857, "node": "p8", "event": "conn_open", "ip": "10.0.2.101", "port": 6881, "direction": "out"}
+{"ts": 1792325377.2213368, "node": "p8", "event": "handshake_ok", "ip": "10.0.1.102", "port": 6881, "peer_id": "b5d50077e15e078efcfb32a7382a43d099cc769f", "direction": "out"}
+{"ts": 1792325377.2213964, "node": "p8", "event": "handshake_ok", "ip": "10.0.2.101", "port": 6881, "peer_id": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "direction": "out"}
+{"ts": 1792325377.2230597, "node": "p8", "event": "conn_open", "ip": "10.0.2.102", "port": 53886, "direction": "in"}
+{"ts": 1792325377.2233284, "node": "p8", "event": "handshake_ok", "ip": "10.0.2.102", "port": 53886, "peer_id": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "direction": "in"}
+{"ts": 1792325377.2267191, "node": "p8", "event": "conn_open", "ip": "10.0.1.20", "port": 6881, "direction": "out"}
+{"ts": 1792325377.2350512, "node": "p8", "event": "handshake_ok", "ip": "10.0.1.20", "port": 6881, "peer_id": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "direction": "out"}
+{"ts": 1792325377.3154035, "node": "p8", "event": "conn_open", "ip": "10.0.3.102", "port": 39258, "direction": "in"}
+{"ts": 1792325377.3160021, "node": "p8", "event": "handshake_ok", "ip": "10.0.3.102", "port": 39258, "peer_id": "fb38de8092567ade1ca5748effa534e45a6da5fd", "direction": "in"}
+{"ts": 1792325377.6840723, "node": "p8", "event": "piece_recv", "index": 80, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325378.2046313, "node": "p8", "event": "piece_sent", "index": 80, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325378.3121593, "node": "p8", "event": "piece_sent", "index": 80, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325378.8058045, "node": "p8", "event": "piece_sent", "index": 80, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325379.2051098, "node": "p8", "event": "piece_sent", "index": 80, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325379.2108448, "node": "p8", "event": "piece_recv", "index": 153, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325379.7112556, "node": "p8", "event": "piece_sent", "index": 153, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325379.9562926, "node": "p8", "event": "piece_recv", "index": 151, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325380.1092548, "node": "p8", "event": "piece_recv", "index": 184, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325380.3235776, "node": "p8", "event": "piece_sent", "index": 153, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325380.3593624, "node": "p8", "event": "piece_recv", "index": 111, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325380.3999412, "node": "p8", "event": "piece_recv", "index": 120, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325380.4513354, "node": "p8", "event": "piece_sent", "index": 153, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325380.755298, "node": "p8", "event": "piece_recv", "index": 135, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325381.1336854, "node": "p8", "event": "piece_recv", "index": 6, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325381.3593423, "node": "p8", "event": "piece_sent", "index": 153, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325381.4363968, "node": "p8", "event": "piece_sent", "index": 184, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325381.6597185, "node": "p8", "event": "piece_recv", "index": 23, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325381.7079768, "node": "p8", "event": "piece_recv", "index": 53, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325381.9617817, "node": "p8", "event": "piece_sent", "index": 184, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325382.215535, "node": "p8", "event": "piece_recv", "index": 107, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325382.2307153, "node": "p8", "event": "piece_recv", "index": 178, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325382.4200482, "node": "p8", "event": "piece_sent", "index": 120, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325382.6099174, "node": "p8", "event": "piece_recv", "index": 185, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325382.8527517, "node": "p8", "event": "piece_sent", "index": 184, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325382.9123838, "node": "p8", "event": "piece_recv", "index": 104, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325383.5091414, "node": "p8", "event": "piece_sent", "index": 111, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325383.545535, "node": "p8", "event": "piece_recv", "index": 138, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325383.8778312, "node": "p8", "event": "piece_recv", "index": 198, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325384.0901809, "node": "p8", "event": "piece_sent", "index": 135, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325384.1476705, "node": "p8", "event": "piece_sent", "index": 6, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325384.377741, "node": "p8", "event": "piece_recv", "index": 114, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325384.3959363, "node": "p8", "event": "piece_sent", "index": 80, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325384.4995213, "node": "p8", "event": "piece_recv", "index": 3, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325385.2535195, "node": "p8", "event": "piece_recv", "index": 18, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325385.3779683, "node": "p8", "event": "piece_recv", "index": 192, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325385.4115572, "node": "p8", "event": "piece_sent", "index": 120, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325385.4800363, "node": "p8", "event": "piece_sent", "index": 6, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325385.7273579, "node": "p8", "event": "piece_recv", "index": 35, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325385.7623546, "node": "p8", "event": "piece_sent", "index": 6, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325385.9618497, "node": "p8", "event": "piece_recv", "index": 20, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325386.1200125, "node": "p8", "event": "piece_recv", "index": 193, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325386.1630569, "node": "p8", "event": "piece_sent", "index": 120, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325386.579215, "node": "p8", "event": "piece_recv", "index": 136, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325386.6026242, "node": "p8", "event": "piece_recv", "index": 59, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325387.2204864, "node": "p8", "event": "announce_sent", "announce_event": "", "uploaded": 5242880, "downloaded": 6553600, "left": 45875200}
+{"ts": 1792325387.2704067, "node": "p8", "event": "piece_sent", "index": 23, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325387.2853668, "node": "p8", "event": "announce_recv", "announce_event": "", "latency_ms": 64.552, "n_peers": 8, "interval": 10, "status": 200}
+{"ts": 1792325387.299406, "node": "p8", "event": "piece_sent", "index": 6, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325387.3483038, "node": "p8", "event": "piece_recv", "index": 24, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325387.3840775, "node": "p8", "event": "piece_recv", "index": 95, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325387.388183, "node": "p8", "event": "piece_recv", "index": 130, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325387.5580633, "node": "p8", "event": "piece_sent", "index": 104, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325387.8134358, "node": "p8", "event": "piece_recv", "index": 33, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325388.127763, "node": "p8", "event": "piece_recv", "index": 106, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325388.3907695, "node": "p8", "event": "piece_recv", "index": 30, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325388.4827142, "node": "p8", "event": "piece_sent", "index": 111, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325388.512938, "node": "p8", "event": "piece_recv", "index": 155, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325388.6451023, "node": "p8", "event": "piece_sent", "index": 104, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325388.6764898, "node": "p8", "event": "piece_sent", "index": 104, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325388.6953928, "node": "p8", "event": "piece_recv", "index": 147, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325389.498289, "node": "p8", "event": "piece_sent", "index": 104, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325389.5080535, "node": "p8", "event": "piece_recv", "index": 156, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325389.5781617, "node": "p8", "event": "piece_recv", "index": 81, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325389.9860983, "node": "p8", "event": "piece_recv", "index": 129, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325390.1179366, "node": "p8", "event": "piece_recv", "index": 29, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325390.134815, "node": "p8", "event": "piece_sent", "index": 120, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325390.187614, "node": "p8", "event": "piece_recv", "index": 9, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325390.2211905, "node": "p8", "event": "piece_sent", "index": 114, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325390.8134198, "node": "p8", "event": "piece_sent", "index": 114, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325390.8487754, "node": "p8", "event": "piece_recv", "index": 74, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325391.0420973, "node": "p8", "event": "piece_recv", "index": 172, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325391.0425448, "node": "p8", "event": "piece_recv", "index": 12, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325391.3760133, "node": "p8", "event": "piece_recv", "index": 169, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325391.4023087, "node": "p8", "event": "piece_sent", "index": 59, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325391.4851105, "node": "p8", "event": "piece_recv", "index": 11, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325391.534397, "node": "p8", "event": "piece_sent", "index": 104, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325391.6959882, "node": "p8", "event": "piece_recv", "index": 84, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325391.9862978, "node": "p8", "event": "piece_sent", "index": 114, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325392.2705646, "node": "p8", "event": "piece_sent", "index": 106, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325392.28026, "node": "p8", "event": "piece_recv", "index": 105, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325392.391822, "node": "p8", "event": "piece_recv", "index": 128, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325392.5606122, "node": "p8", "event": "piece_recv", "index": 65, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325393.180648, "node": "p8", "event": "piece_sent", "index": 59, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325393.5622058, "node": "p8", "event": "piece_sent", "index": 106, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325393.623608, "node": "p8", "event": "piece_recv", "index": 133, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325393.6545439, "node": "p8", "event": "piece_recv", "index": 141, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325393.6803737, "node": "p8", "event": "piece_recv", "index": 27, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325393.859162, "node": "p8", "event": "piece_sent", "index": 35, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325394.0577831, "node": "p8", "event": "piece_recv", "index": 1, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325394.1173832, "node": "p8", "event": "piece_recv", "index": 164, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325394.346847, "node": "p8", "event": "piece_recv", "index": 85, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325394.6282165, "node": "p8", "event": "piece_recv", "index": 32, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325394.6284595, "node": "p8", "event": "piece_sent", "index": 147, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325394.6611679, "node": "p8", "event": "piece_sent", "index": 59, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325394.9838166, "node": "p8", "event": "piece_sent", "index": 59, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325395.058478, "node": "p8", "event": "piece_recv", "index": 10, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325395.2083385, "node": "p8", "event": "piece_recv", "index": 154, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325395.496651, "node": "p8", "event": "piece_recv", "index": 148, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325395.8493931, "node": "p8", "event": "piece_sent", "index": 35, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325395.8894095, "node": "p8", "event": "piece_recv", "index": 176, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325396.046342, "node": "p8", "event": "piece_recv", "index": 116, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325396.0698953, "node": "p8", "event": "piece_sent", "index": 169, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325396.1584601, "node": "p8", "event": "piece_recv", "index": 125, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325396.388789, "node": "p8", "event": "piece_sent", "index": 147, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325396.9433753, "node": "p8", "event": "piece_sent", "index": 106, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325397.1914709, "node": "p8", "event": "piece_recv", "index": 91, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325397.19583, "node": "p8", "event": "piece_recv", "index": 28, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325397.2861311, "node": "p8", "event": "announce_sent", "announce_event": "", "uploaded": 11534336, "downloaded": 16252928, "left": 36175872}
+{"ts": 1792325397.3604305, "node": "p8", "event": "announce_recv", "announce_event": "", "latency_ms": 73.949, "n_peers": 8, "interval": 10, "status": 200}
+{"ts": 1792325397.5450997, "node": "p8", "event": "piece_recv", "index": 17, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325397.7010448, "node": "p8", "event": "piece_sent", "index": 172, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325397.8800492, "node": "p8", "event": "piece_sent", "index": 172, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325398.1642838, "node": "p8", "event": "piece_recv", "index": 157, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325398.2149513, "node": "p8", "event": "piece_recv", "index": 45, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325398.3960183, "node": "p8", "event": "piece_recv", "index": 62, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325398.467545, "node": "p8", "event": "piece_recv", "index": 88, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325398.8832417, "node": "p8", "event": "piece_sent", "index": 35, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325398.9800231, "node": "p8", "event": "piece_sent", "index": 85, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325399.1705477, "node": "p8", "event": "piece_recv", "index": 52, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325399.4474256, "node": "p8", "event": "piece_recv", "index": 149, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325399.4617538, "node": "p8", "event": "piece_sent", "index": 35, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325399.4686832, "node": "p8", "event": "piece_sent", "index": 169, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325399.5517008, "node": "p8", "event": "piece_recv", "index": 179, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325400.0742848, "node": "p8", "event": "piece_recv", "index": 124, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325400.252765, "node": "p8", "event": "piece_recv", "index": 145, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325400.2760642, "node": "p8", "event": "piece_sent", "index": 74, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325400.306306, "node": "p8", "event": "piece_recv", "index": 47, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325400.5685318, "node": "p8", "event": "piece_recv", "index": 191, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325400.7308798, "node": "p8", "event": "piece_sent", "index": 147, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325400.8031259, "node": "p8", "event": "piece_sent", "index": 128, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325401.0974517, "node": "p8", "event": "piece_recv", "index": 152, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325401.32899, "node": "p8", "event": "piece_recv", "index": 182, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325401.3516119, "node": "p8", "event": "piece_recv", "index": 175, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325401.461221, "node": "p8", "event": "piece_recv", "index": 132, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325401.565036, "node": "p8", "event": "piece_sent", "index": 133, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325401.6188781, "node": "p8", "event": "piece_recv", "index": 4, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325402.1402004, "node": "p8", "event": "piece_sent", "index": 172, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325402.527885, "node": "p8", "event": "piece_sent", "index": 133, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325402.7879355, "node": "p8", "event": "piece_recv", "index": 75, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325402.9037094, "node": "p8", "event": "piece_sent", "index": 84, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325403.103898, "node": "p8", "event": "piece_recv", "index": 96, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325403.1809242, "node": "p8", "event": "piece_sent", "index": 172, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325403.2519557, "node": "p8", "event": "piece_recv", "index": 25, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325403.6093256, "node": "p8", "event": "piece_recv", "index": 189, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325403.6676462, "node": "p8", "event": "piece_recv", "index": 90, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325404.0116336, "node": "p8", "event": "piece_recv", "index": 113, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325404.03375, "node": "p8", "event": "piece_sent", "index": 128, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325404.1920576, "node": "p8", "event": "piece_sent", "index": 128, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325404.3968725, "node": "p8", "event": "piece_sent", "index": 45, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325404.4517372, "node": "p8", "event": "piece_recv", "index": 55, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325404.7147703, "node": "p8", "event": "piece_recv", "index": 123, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325404.7933207, "node": "p8", "event": "piece_recv", "index": 39, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325405.4396222, "node": "p8", "event": "piece_sent", "index": 62, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325405.4542391, "node": "p8", "event": "piece_sent", "index": 74, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325405.507404, "node": "p8", "event": "piece_sent", "index": 128, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325405.5193532, "node": "p8", "event": "piece_recv", "index": 89, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325405.54863, "node": "p8", "event": "piece_recv", "index": 70, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325405.6193273, "node": "p8", "event": "piece_recv", "index": 195, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325406.0722673, "node": "p8", "event": "piece_recv", "index": 110, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325406.2732446, "node": "p8", "event": "piece_recv", "index": 115, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325406.492706, "node": "p8", "event": "piece_sent", "index": 62, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325406.695641, "node": "p8", "event": "piece_recv", "index": 158, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325406.8044748, "node": "p8", "event": "piece_sent", "index": 149, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325407.249429, "node": "p8", "event": "piece_sent", "index": 52, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325407.360802, "node": "p8", "event": "announce_sent", "announce_event": "", "uploaded": 17563648, "downloaded": 24641536, "left": 27787264}
+{"ts": 1792325407.4425545, "node": "p8", "event": "announce_recv", "announce_event": "", "latency_ms": 81.35, "n_peers": 8, "interval": 10, "status": 200}
+{"ts": 1792325407.5885355, "node": "p8", "event": "piece_recv", "index": 197, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325407.760074, "node": "p8", "event": "piece_sent", "index": 191, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325407.8511245, "node": "p8", "event": "piece_recv", "index": 60, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325408.328781, "node": "p8", "event": "piece_sent", "index": 191, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325408.4547226, "node": "p8", "event": "piece_sent", "index": 191, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325408.4777799, "node": "p8", "event": "piece_recv", "index": 131, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325408.6332853, "node": "p8", "event": "piece_recv", "index": 72, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325408.6632512, "node": "p8", "event": "piece_sent", "index": 132, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325409.1100326, "node": "p8", "event": "piece_recv", "index": 117, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325409.2674096, "node": "p8", "event": "piece_recv", "index": 38, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325409.5197613, "node": "p8", "event": "piece_recv", "index": 99, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325409.759911, "node": "p8", "event": "piece_sent", "index": 124, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325409.92657, "node": "p8", "event": "piece_recv", "index": 122, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325410.046321, "node": "p8", "event": "piece_recv", "index": 77, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325410.139321, "node": "p8", "event": "piece_sent", "index": 25, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325410.1493547, "node": "p8", "event": "piece_recv", "index": 142, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325410.3282447, "node": "p8", "event": "piece_sent", "index": 25, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325410.6772163, "node": "p8", "event": "piece_recv", "index": 98, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325410.7402277, "node": "p8", "event": "piece_sent", "index": 123, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325411.4604635, "node": "p8", "event": "piece_sent", "index": 70, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325411.504055, "node": "p8", "event": "piece_recv", "index": 102, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325411.5087903, "node": "p8", "event": "piece_sent", "index": 197, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325411.5474308, "node": "p8", "event": "piece_recv", "index": 82, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325412.2223322, "node": "p8", "event": "piece_recv", "index": 61, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325412.2276437, "node": "p8", "event": "piece_sent", "index": 179, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325412.3018515, "node": "p8", "event": "piece_recv", "index": 73, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325412.7362323, "node": "p8", "event": "piece_sent", "index": 74, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325412.8623638, "node": "p8", "event": "piece_recv", "index": 174, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325413.091043, "node": "p8", "event": "piece_sent", "index": 70, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325413.1357493, "node": "p8", "event": "piece_recv", "index": 0, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325413.1668699, "node": "p8", "event": "piece_recv", "index": 163, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325413.6459253, "node": "p8", "event": "piece_sent", "index": 158, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325413.741853, "node": "p8", "event": "piece_sent", "index": 70, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325413.9976535, "node": "p8", "event": "piece_recv", "index": 40, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325414.1852777, "node": "p8", "event": "piece_recv", "index": 186, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325414.3076565, "node": "p8", "event": "piece_recv", "index": 5, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325414.5181212, "node": "p8", "event": "piece_recv", "index": 196, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325414.561376, "node": "p8", "event": "piece_sent", "index": 124, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325414.6182146, "node": "p8", "event": "piece_recv", "index": 127, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325414.939098, "node": "p8", "event": "piece_recv", "index": 8, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325414.939368, "node": "p8", "event": "piece_sent", "index": 189, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325415.3561628, "node": "p8", "event": "piece_sent", "index": 70, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325415.4122384, "node": "p8", "event": "piece_recv", "index": 143, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325415.5887258, "node": "p8", "event": "piece_sent", "index": 72, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325415.9311595, "node": "p8", "event": "piece_recv", "index": 187, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325416.2838495, "node": "p8", "event": "piece_recv", "index": 109, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325416.321742, "node": "p8", "event": "piece_sent", "index": 84, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325416.506175, "node": "p8", "event": "piece_sent", "index": 158, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325416.6404254, "node": "p8", "event": "piece_recv", "index": 19, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325416.7174134, "node": "p8", "event": "piece_recv", "index": 54, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325416.838762, "node": "p8", "event": "piece_sent", "index": 123, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325416.9417534, "node": "p8", "event": "piece_recv", "index": 159, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325417.2010164, "node": "p8", "event": "piece_recv", "index": 21, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325417.4429972, "node": "p8", "event": "announce_sent", "announce_event": "", "uploaded": 23330816, "downloaded": 32768000, "left": 19660800}
+{"ts": 1792325417.5279663, "node": "p8", "event": "announce_recv", "announce_event": "", "latency_ms": 84.415, "n_peers": 8, "interval": 10, "status": 200}
+{"ts": 1792325417.6534498, "node": "p8", "event": "piece_sent", "index": 169, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325417.9051428, "node": "p8", "event": "piece_sent", "index": 82, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325417.9149845, "node": "p8", "event": "piece_recv", "index": 140, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325418.2287998, "node": "p8", "event": "piece_recv", "index": 2, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325418.2290251, "node": "p8", "event": "piece_sent", "index": 82, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325418.2684176, "node": "p8", "event": "piece_sent", "index": 47, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325418.638748, "node": "p8", "event": "piece_recv", "index": 46, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325418.9083066, "node": "p8", "event": "piece_recv", "index": 69, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325419.1047726, "node": "p8", "event": "piece_recv", "index": 160, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325419.1740096, "node": "p8", "event": "piece_recv", "index": 31, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325419.3731906, "node": "p8", "event": "piece_recv", "index": 76, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325419.4317117, "node": "p8", "event": "piece_recv", "index": 139, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325419.5396433, "node": "p8", "event": "piece_sent", "index": 77, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325419.6142585, "node": "p8", "event": "piece_recv", "index": 119, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325419.798349, "node": "p8", "event": "piece_recv", "index": 63, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325419.9224722, "node": "p8", "event": "piece_sent", "index": 124, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325420.0875578, "node": "p8", "event": "piece_sent", "index": 179, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325420.2678344, "node": "p8", "event": "piece_sent", "index": 98, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325420.4596734, "node": "p8", "event": "piece_recv", "index": 94, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325420.906891, "node": "p8", "event": "piece_recv", "index": 79, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325420.9614923, "node": "p8", "event": "piece_sent", "index": 176, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325421.1750622, "node": "p8", "event": "piece_recv", "index": 101, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325421.44102, "node": "p8", "event": "piece_recv", "index": 194, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325421.8660939, "node": "p8", "event": "piece_recv", "index": 64, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325421.873755, "node": "p8", "event": "piece_sent", "index": 106, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325421.9512577, "node": "p8", "event": "piece_recv", "index": 41, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325421.9879794, "node": "p8", "event": "piece_sent", "index": 176, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325422.0704958, "node": "p8", "event": "piece_sent", "index": 24, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325422.1548593, "node": "p8", "event": "piece_recv", "index": 183, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325422.4491253, "node": "p8", "event": "piece_sent", "index": 113, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325422.8580673, "node": "p8", "event": "piece_recv", "index": 56, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325423.0659957, "node": "p8", "event": "piece_recv", "index": 43, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325423.413403, "node": "p8", "event": "piece_recv", "index": 188, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325423.5686042, "node": "p8", "event": "piece_sent", "index": 152, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325423.6080477, "node": "p8", "event": "piece_recv", "index": 58, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325423.636741, "node": "p8", "event": "piece_recv", "index": 171, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325423.7520406, "node": "p8", "event": "piece_sent", "index": 120, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325424.0308897, "node": "p8", "event": "piece_sent", "index": 24, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325424.074431, "node": "p8", "event": "piece_recv", "index": 134, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325424.5346055, "node": "p8", "event": "piece_recv", "index": 87, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325424.7550325, "node": "p8", "event": "piece_recv", "index": 167, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325424.8219323, "node": "p8", "event": "piece_recv", "index": 103, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325424.8224115, "node": "p8", "event": "piece_sent", "index": 95, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325425.0260286, "node": "p8", "event": "piece_recv", "index": 121, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325425.1787066, "node": "p8", "event": "piece_recv", "index": 100, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325425.1798668, "node": "p8", "event": "piece_sent", "index": 82, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325425.2324166, "node": "p8", "event": "piece_sent", "index": 186, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325425.34495, "node": "p8", "event": "piece_recv", "index": 86, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325425.3579001, "node": "p8", "event": "piece_recv", "index": 177, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325426.0597172, "node": "p8", "event": "piece_recv", "index": 36, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325426.3848486, "node": "p8", "event": "piece_sent", "index": 131, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325426.4442534, "node": "p8", "event": "piece_sent", "index": 184, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325426.6075592, "node": "p8", "event": "piece_recv", "index": 13, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325426.6962686, "node": "p8", "event": "piece_sent", "index": 114, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325426.7152228, "node": "p8", "event": "piece_recv", "index": 112, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325426.9697356, "node": "p8", "event": "piece_recv", "index": 51, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325427.2758298, "node": "p8", "event": "piece_sent", "index": 152, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325427.4674222, "node": "p8", "event": "piece_sent", "index": 157, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325427.527778, "node": "p8", "event": "piece_recv", "index": 168, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325427.5291443, "node": "p8", "event": "announce_sent", "announce_event": "", "uploaded": 29622272, "downloaded": 41943040, "left": 10485760}
+{"ts": 1792325427.5529137, "node": "p8", "event": "piece_recv", "index": 146, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325427.6162083, "node": "p8", "event": "announce_recv", "announce_event": "", "latency_ms": 86.791, "n_peers": 8, "interval": 10, "status": 200}
+{"ts": 1792325427.9584143, "node": "p8", "event": "piece_recv", "index": 57, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325428.122427, "node": "p8", "event": "piece_recv", "index": 144, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325428.150573, "node": "p8", "event": "piece_sent", "index": 55, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325428.1648624, "node": "p8", "event": "piece_recv", "index": 48, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325428.3959394, "node": "p8", "event": "piece_recv", "index": 173, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325428.5229406, "node": "p8", "event": "piece_sent", "index": 138, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325428.730504, "node": "p8", "event": "piece_sent", "index": 89, "to_ip": "10.0.1.102", "to_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144, "corrupted": false}
+{"ts": 1792325428.911884, "node": "p8", "event": "piece_recv", "index": 34, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325429.377886, "node": "p8", "event": "piece_recv", "index": 26, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325429.4024746, "node": "p8", "event": "piece_sent", "index": 116, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325430.0682118, "node": "p8", "event": "piece_recv", "index": 150, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325430.1040137, "node": "p8", "event": "piece_recv", "index": 181, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325430.1760194, "node": "p8", "event": "piece_sent", "index": 196, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325430.2893846, "node": "p8", "event": "piece_recv", "index": 97, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325430.4900484, "node": "p8", "event": "piece_sent", "index": 28, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325430.5195866, "node": "p8", "event": "piece_recv", "index": 137, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325430.831281, "node": "p8", "event": "piece_recv", "index": 118, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325430.904149, "node": "p8", "event": "piece_sent", "index": 129, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325430.9709544, "node": "p8", "event": "piece_recv", "index": 22, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325431.176283, "node": "p8", "event": "piece_recv", "index": 37, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325431.2111385, "node": "p8", "event": "piece_recv", "index": 83, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325431.2757213, "node": "p8", "event": "piece_recv", "index": 16, "from_ip": "10.0.1.102", "from_peer": "b5d50077e15e078efcfb32a7382a43d099cc769f", "bytes": 262144}
+{"ts": 1792325431.4310594, "node": "p8", "event": "piece_recv", "index": 126, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325431.5198495, "node": "p8", "event": "piece_sent", "index": 96, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325431.5420134, "node": "p8", "event": "piece_recv", "index": 15, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325431.6737452, "node": "p8", "event": "piece_sent", "index": 175, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325432.0620458, "node": "p8", "event": "piece_sent", "index": 175, "to_ip": "10.0.1.101", "to_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144, "corrupted": false}
+{"ts": 1792325432.1461778, "node": "p8", "event": "piece_recv", "index": 49, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325432.1636508, "node": "p8", "event": "piece_recv", "index": 14, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325432.426251, "node": "p8", "event": "piece_recv", "index": 50, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325432.7784054, "node": "p8", "event": "piece_recv", "index": 108, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325432.9475167, "node": "p8", "event": "piece_sent", "index": 39, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325432.9534185, "node": "p8", "event": "piece_recv", "index": 180, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325432.9539192, "node": "p8", "event": "piece_sent", "index": 30, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325432.9622266, "node": "p8", "event": "piece_recv", "index": 92, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325433.504699, "node": "p8", "event": "piece_sent", "index": 116, "to_ip": "10.0.2.101", "to_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144, "corrupted": false}
+{"ts": 1792325433.5882776, "node": "p8", "event": "piece_recv", "index": 42, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325433.7513592, "node": "p8", "event": "piece_recv", "index": 93, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325433.9970193, "node": "p8", "event": "piece_sent", "index": 65, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325434.0386162, "node": "p8", "event": "piece_recv", "index": 7, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325434.1073477, "node": "p8", "event": "piece_sent", "index": 100, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325434.1647725, "node": "p8", "event": "piece_recv", "index": 190, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325434.9001913, "node": "p8", "event": "piece_recv", "index": 71, "from_ip": "10.0.1.101", "from_peer": "b22a82346925fbe2ef4463d0eec5293768ab5cc0", "bytes": 262144}
+{"ts": 1792325434.9030156, "node": "p8", "event": "piece_recv", "index": 161, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325434.9952364, "node": "p8", "event": "piece_recv", "index": 162, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325435.0046957, "node": "p8", "event": "piece_sent", "index": 127, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325435.1344087, "node": "p8", "event": "piece_sent", "index": 33, "to_ip": "10.0.2.102", "to_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144, "corrupted": false}
+{"ts": 1792325435.5351796, "node": "p8", "event": "piece_recv", "index": 78, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325435.729905, "node": "p8", "event": "piece_recv", "index": 67, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325435.7754426, "node": "p8", "event": "piece_recv", "index": 165, "from_ip": "10.0.2.102", "from_peer": "34af0eed71d7fd647d74a7fdf321808b7c0283a8", "bytes": 262144}
+{"ts": 1792325435.9754484, "node": "p8", "event": "piece_recv", "index": 44, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325436.1063893, "node": "p8", "event": "piece_sent", "index": 105, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325436.130415, "node": "p8", "event": "piece_recv", "index": 166, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325436.1825435, "node": "p8", "event": "piece_recv", "index": 68, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325436.3185868, "node": "p8", "event": "piece_recv", "index": 170, "from_ip": "10.0.1.20", "from_peer": "ab9ffd93edeca211e8015f8f837a5bac6e58e586", "bytes": 262144}
+{"ts": 1792325436.4386709, "node": "p8", "event": "piece_sent", "index": 124, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325436.864418, "node": "p8", "event": "piece_recv", "index": 199, "from_ip": "10.0.3.102", "from_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144}
+{"ts": 1792325436.8846219, "node": "p8", "event": "piece_sent", "index": 186, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325437.2777202, "node": "p8", "event": "conn_open", "ip": "10.0.1.103", "port": 46696, "direction": "in"}
+{"ts": 1792325437.2779028, "node": "p8", "event": "handshake_ok", "ip": "10.0.1.103", "port": 46696, "peer_id": "8234f61647b80055325be6da3542e0707195f94e", "direction": "in"}
+{"ts": 1792325437.3300278, "node": "p8", "event": "piece_sent", "index": 28, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325437.5240576, "node": "p8", "event": "piece_recv", "index": 66, "from_ip": "10.0.2.101", "from_peer": "da680c0445cf0338f0fd32fb6a2df8f059042a46", "bytes": 262144}
+{"ts": 1792325437.567727, "node": "p8", "event": "complete", "elapsed_s": 60.361, "ok": true, "bytes_by_source_ip": {"10.0.1.20": 17825792, "10.0.2.101": 4194304, "10.0.3.102": 12582912, "10.0.2.102": 8912896, "10.0.1.101": 4718592, "10.0.1.102": 4194304}, "total_bytes": 52428800, "bytes_by_source_peer": {"ab9ffd93edeca211e8015f8f837a5bac6e58e586": 17825792, "da680c0445cf0338f0fd32fb6a2df8f059042a46": 4194304, "fb38de8092567ade1ca5748effa534e45a6da5fd": 12582912, "34af0eed71d7fd647d74a7fdf321808b7c0283a8": 8912896, "b22a82346925fbe2ef4463d0eec5293768ab5cc0": 4718592, "b5d50077e15e078efcfb32a7382a43d099cc769f": 4194304}, "file_sha256": "d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0"}
+{"ts": 1792325437.5678551, "node": "p8", "event": "announce_sent", "announce_event": "completed", "uploaded": 35127296, "downloaded": 52428800, "left": 0}
+{"ts": 1792325437.5967522, "node": "p8", "event": "announce_recv", "announce_event": "completed", "latency_ms": 28.463, "n_peers": 8, "interval": 10, "status": 200}
+{"ts": 1792325437.6169403, "node": "p8", "event": "announce_sent", "announce_event": "", "uploaded": 35127296, "downloaded": 52428800, "left": 0}
+{"ts": 1792325437.649347, "node": "p8", "event": "announce_recv", "announce_event": "", "latency_ms": 31.945, "n_peers": 8, "interval": 10, "status": 200}
+{"ts": 1792325437.7745047, "node": "p8", "event": "piece_sent", "index": 91, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325438.0244455, "node": "p8", "event": "conn_close", "ip": "10.0.1.20", "port": 6881, "direction": "out", "reason": "eof"}
+{"ts": 1792325438.051851, "node": "p8", "event": "conn_open", "ip": "10.0.3.101", "port": 6881, "direction": "out"}
+{"ts": 1792325438.0839503, "node": "p8", "event": "handshake_ok", "ip": "10.0.3.101", "port": 6881, "peer_id": "eeeda66ab6aad4058649e0964848f0aa5b43fd5c", "direction": "out"}
+{"ts": 1792325438.2527466, "node": "p8", "event": "conn_close", "ip": "10.0.1.101", "port": 6881, "direction": "out", "reason": "both_complete"}
+{"ts": 1792325438.2528577, "node": "p8", "event": "conn_close", "ip": "10.0.1.102", "port": 6881, "direction": "out", "reason": "both_complete"}
+{"ts": 1792325438.252897, "node": "p8", "event": "conn_close", "ip": "10.0.2.101", "port": 6881, "direction": "out", "reason": "both_complete"}
+{"ts": 1792325438.252947, "node": "p8", "event": "conn_close", "ip": "10.0.2.102", "port": 53886, "direction": "in", "reason": "both_complete"}
+{"ts": 1792325438.252977, "node": "p8", "event": "conn_close", "ip": "10.0.1.103", "port": 46696, "direction": "in", "reason": "both_complete"}
+{"ts": 1792325438.2789931, "node": "p8", "event": "piece_sent", "index": 161, "to_ip": "10.0.3.101", "to_peer": "eeeda66ab6aad4058649e0964848f0aa5b43fd5c", "bytes": 262144, "corrupted": false}
+{"ts": 1792325438.310712, "node": "p8", "event": "piece_sent", "index": 143, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325439.162039, "node": "p8", "event": "piece_sent", "index": 178, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325439.290792, "node": "p8", "event": "piece_sent", "index": 93, "to_ip": "10.0.3.101", "to_peer": "eeeda66ab6aad4058649e0964848f0aa5b43fd5c", "bytes": 262144, "corrupted": false}
+{"ts": 1792325440.0184927, "node": "p8", "event": "piece_sent", "index": 87, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325440.185441, "node": "p8", "event": "piece_sent", "index": 167, "to_ip": "10.0.3.101", "to_peer": "eeeda66ab6aad4058649e0964848f0aa5b43fd5c", "bytes": 262144, "corrupted": false}
+{"ts": 1792325440.8394756, "node": "p8", "event": "piece_sent", "index": 72, "to_ip": "10.0.3.102", "to_peer": "fb38de8092567ade1ca5748effa534e45a6da5fd", "bytes": 262144, "corrupted": false}
+{"ts": 1792325441.2551537, "node": "p8", "event": "conn_close", "ip": "10.0.3.102", "port": 39258, "direction": "in", "reason": "both_complete"}
+{"ts": 1792325441.2552602, "node": "p8", "event": "conn_close", "ip": "10.0.3.101", "port": 6881, "direction": "out", "reason": "both_complete"}
+{"ts": 1792325441.624566, "node": "p8", "event": "announce_sent", "announce_event": "stopped", "uploaded": 37224448, "downloaded": 52428800, "left": 0}
+{"ts": 1792325441.6289456, "node": "p8", "event": "announce_recv", "announce_event": "stopped", "latency_ms": 4.005, "n_peers": 0, "interval": 10, "status": 200}
+{"ts": 1792325441.6290114, "node": "p8", "event": "exit", "reason": "signal", "uploaded": 37224448, "downloaded": 52428800, "pieces_confirmed": 200}

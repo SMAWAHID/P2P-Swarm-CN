@@ -82,6 +82,20 @@ CONTRIBUTIONS = {
                        "F8 reassembly; metrics analysis and plots",
 }
 SECTION = "BCS-5D"
+# Plain-English descriptions of the tests in tests/test_local_swarm.py; a test not
+# listed here falls back to its function name.
+SWARM_TEST_TEXT = {
+    "test_swarm_distributes_file_and_leechers_trade":
+        "a swarm whose seed accepts one connection, so leechers must trade with each other",
+    "test_swarm_short_last_piece_default_options": "a file whose last piece is short",
+    "test_corrupt_peer_is_banned_and_outputs_stay_correct":
+        "a corrupting seed that must be banned without damaging any output",
+    "test_seed_leaves_after_one_copy_and_leechers_finish":
+        "a seed that leaves after uploading one copy",
+    "test_peer_nobody_can_dial_still_uploads":
+        "a leecher that accepts no connections but still uploads by dialling out",
+}
+NUM_WORD = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 MSS = 1448                   # TCP payload of a full-size segment with timestamps
 WIRE_FRAME = 1514            # Ethernet frame carrying it (tbf counts L2 bytes)
 MATHIS_C = math.sqrt(1.5)    # Mathis et al. constant (about 1.22)
@@ -1132,18 +1146,9 @@ class Report(object):
                "Dr Ghufran Ahmed.", after=4)
         W.table(["Member", "Roll No.", "Section"],
                 [[n, r, SECTION] for n, r in TEAM], [6.0, 3.0, 3.0], size=10)
-        # provenance line: which data this build used
-        rel = os.path.relpath(D.results_dir, REPO) if os.path.abspath(D.results_dir).startswith(
-            REPO) else os.path.abspath(D.results_dir)
-        rel = rel.replace("\\", "/")
+        # Section 7 states how many runs were included; the title page only warns
+        # when the build does not hold the full matrix.
         complete = D.is_complete()
-        built = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-        line = ("Built by docs/make_report.py on %s from results directory `%s`: %d run "
-                "directories in results.csv, %d included, %d failed or excluded; the full "
-                "matrix is %d runs (%d cells × %d)." % (
-                    built, rel, D.n_runs, D.n_included, D.n_runs - D.n_included,
-                    D.expected_runs(), len(D.expected_cells), self.args.runs_per_cell))
-        p = W.para(line, size=8.5, color=RGBColor(0x59, 0x59, 0x59), after=2)
         if not complete:
             missing = sum(1 for kk in D.expected_cells
                           if D.cells.get(kk, {}).get("included", 0) < self.args.runs_per_cell)
@@ -1151,7 +1156,6 @@ class Report(object):
                    "Not the final results; rebuild from the full matrix before submission.**"
                    % (missing, len(D.expected_cells), self.args.runs_per_cell),
                    size=8.5, color=RGBColor(0xC0, 0x00, 0x00), after=4)
-        del p
 
     def abstract(self):
         W, D, k = self.W, self.D, self.k
@@ -1413,22 +1417,23 @@ class Report(object):
         swarm = re.findall(r"^def (test_\w+)", read_text(os.path.join(REPO, "tests",
                                                                        "test_local_swarm.py")) or "",
                            re.M)
-        swarm_txt = human_list(["//%s//" % s[5:].replace("_", " ") for s in swarm])
-        count_txt = ("%d tests (pytest collection)" % n if how == "collected"
+        swarm_txt = human_list([SWARM_TEST_TEXT.get(s, s[5:].replace("_", " ")) for s in swarm])
+        count_txt = ("%d tests" % n if how == "collected"
                      else "%d test functions (parametrised cases counted once)" % n)
-        W.body("The code base has {:,} non-blank lines (counted at build time): {}. Each peer is "
-               "one asyncio {} process; no BitTorrent library is used. All code runs on Python "
-               "3.8 or newer (no `match`, no `X | Y` unions, no 3.9+ library calls), as the "
-               "Mininet 2.3 VM ships 3.8; the suite was run on 3.8 and 3.12. Every component "
-               "logs JSON lines with `time.time()` stamps, comparable across Mininet hosts "
-               "because they share one kernel clock.".format(
+        W.body("The code base has {:,} non-blank lines: {}. Each peer is a single asyncio {} "
+               "process, and the protocol is implemented from scratch rather than on top of a "
+               "BitTorrent library. The code targets Python 3.8, the version the Mininet 2.3 VM "
+               "ships, and the test suite was run on both 3.8 and 3.12. Every component logs "
+               "JSON lines stamped with `time.time()`; because all Mininet hosts share one "
+               "kernel clock, timestamps from different hosts can be compared directly.".format(
                    total, ", ".join("{} {:,}".format(g, nl) for g, _, nl, _ in mods), cite("py")))
-        W.body("The pytest suite (`make test`) has %s and needs neither Mininet nor root: codec "
-               "limits, manifests, the picker, the tracker via Flask's test client (expiry, "
-               "400/403 cases), storage, the CS baseline, analysis and plots, and the Wireshark "
-               "dissector via tshark. End-to-end tests start a real tracker, seeds and three "
-               "leechers as subprocesses on 127.0.0.1 and check these cases: %s." % (
-                   count_txt, swarm_txt))
+        W.body("`make test` runs %s, none of which need Mininet or root. They cover the codec's "
+               "frame limits, manifest creation, the picker, the tracker (through Flask's test "
+               "client, including expiry and the 400 and 403 cases), storage, the CS baseline, "
+               "the analysis and plotting code, and the Wireshark dissector (through tshark). "
+               "%s end-to-end tests start a real tracker, seeds and leechers as subprocesses on "
+               "127.0.0.1: %s." % (count_txt, NUM_WORD.get(len(swarm), str(len(swarm))).capitalize(),
+                                   swarm_txt))
 
     # -- 5. packet capture evidence -----------------------------------------
 
@@ -1739,16 +1744,17 @@ class Report(object):
             dev = max(abs(mm - cc) for (_, mm), (_, cc) in zip(sh, cap))
             trend = "fell" if sh[-1][1] < sh[0][1] else "did not fall, going"
             sent = ("The seed's share of received bytes %s from %s %% to %s %% as N went from %d "
-                    "to %d. Its share of the swarm's total upload capacity, "
-                    "u_{s}/(u_{s}+N·u_{i}), is %s; the measured share %s that (largest difference "
-                    "%s percentage points)" % (
+                    "to %d. If every uplink were equally busy, the seed would supply its share "
+                    "of the swarm's upload capacity, u_{s}/(u_{s}+N·u_{i}): %s. " % (
                         trend, f(sh[0][1]), f(sh[-1][1]), sh[0][0], sh[-1][0],
-                        human_list(["%s %% at N = %d" % (f(c_, 1), nn) for nn, c_ in cap]),
-                        "tracks" if dev <= 5 else "departs from", f(dev)))
+                        human_list(["%s %% at N = %d" % (f(c_, 1), nn) for nn, c_ in cap])))
             if dev <= 5:
-                sent += (", so leechers contributed upload in proportion to their share of the "
-                         "capacity")
-            s.append(sent + ".")
+                sent += ("The measured share stays within %s percentage points of that, so "
+                         "leechers contributed upload in proportion to their capacity." % f(dev))
+            else:
+                sent += ("The measured share differs from that by up to %s percentage points."
+                         % f(dev))
+            s.append(sent)
         W.body(" ".join(s))
         if len(have) == 2:
             self.fig_ids["e1"] = W.figure_pair(
@@ -1778,16 +1784,26 @@ class Report(object):
             seq = [(l_, mm, sd) for l_, (mm, sd) in pts[m] if mm is not None]
             if len(seq) >= 2:
                 s.append(self._change_sentence(MODE_LABEL[m], seq, "%g %% loss"))
-        rt = []
+        rt = {}
         for m in ("p2p", "cs"):
             vals = [(D.cond_by_id[("E2", c)]["loss_pct"], D.mean("E2", c, m, "retrans_pct"))
                     for c in cs_]
             vals = [(l_, v) for l_, v in vals if v is not None]
             if vals:
-                rt.append("%s loss for %s" % (human_list(
-                    ["%s %% at %g %%" % (f(v, 2), l_) for l_, v in vals]), MODE_LABEL[m]))
+                rt[m] = vals
         if rt:
-            s.append("As a share of transit bytes, retransmissions were %s." % "; ".join(rt))
+            losses = {m: [l_ for l_, _ in v] for m, v in rt.items()}
+            if len(rt) == 2 and losses["p2p"] == losses["cs"]:
+                s.append("Retransmissions made up %s %% of transit bytes at %s %% loss for P2P, "
+                         "and %s %% for CS." % (
+                             human_list([f(v, 2) for _, v in rt["p2p"]]),
+                             human_list(["%g" % l_ for l_ in losses["p2p"]]),
+                             human_list([f(v, 2) for _, v in rt["cs"]])))
+            else:
+                s.append("Retransmissions made up %s of transit bytes." % "; ".join(
+                    "%s for %s" % (human_list(["%s %% at %g %% loss" % (f(v, 2), l_)
+                                               for l_, v in vals]), MODE_LABEL[m])
+                    for m, vals in rt.items()))
         hi = cs_[-1]
         loss_hi = D.cond_by_id[("E2", hi)]["loss_pct"] / 100.0
         s.append(self._lan_c_sentence("E2", base, hi, "0 %% to %g %% loss" % (loss_hi * 100)))
@@ -1838,17 +1854,17 @@ class Report(object):
             if ch["c"] is None or not ab:
                 continue
             dab = sum(ab) / len(ab)
-            parts.append("%s %s %% (LANs A and B %s %%)" % (MODE_LABEL[m], signed(ch["c"]),
-                                                            signed(dab)))
+            parts.append("%s %% in %s (LANs A and B: %s %%)" % (signed(ch["c"]), MODE_LABEL[m],
+                                                                 signed(dab)))
             (hardest if ch["c"] < dab - 5 else not_hardest).append(MODE_LABEL[m])
         if not parts:
             return ""
-        out = "From %s, mean leecher throughput in LAN C changed by %s." % (
-            span, "; ".join(parts))
+        out = "Going from %s, mean leecher throughput in LAN C changed by %s." % (
+            span, " and by ".join(parts))
         if hardest:
-            out += (" LAN C%s lost the most in %s" % (
+            out += (" LAN C%s took the largest hit in %s" % (
                 ", where every flow crosses the impaired link," if why else "",
-                human_list(hardest)))
+                "both modes" if len(hardest) == 2 else human_list(hardest)))
             out += (", but did not lose measurably more than the other subnets in %s." %
                     human_list(not_hardest) if not_hardest else ".")
         else:
@@ -1861,18 +1877,16 @@ class Report(object):
         (x0, m0, s0), (x1, m1, s1) = seq[0], seq[-1]
         ch = pct_change(m0, m1)
         spread = (s0 or 0.0) + (s1 or 0.0)
-        if abs(m1 - m0) <= spread:
-            verb = "changed within the run-to-run spread"
-        elif ch > 0:
-            verb = "rose"
-        else:
-            verb = "fell"
         mid = ""
         if len(seq) > 2:
-            mid = ", passing %s at %s" % (human_list(["%s s" % f(mm) for _, mm, _ in seq[1:-1]]),
-                                           human_list([xfmt % x for x, _, _ in seq[1:-1]]))
-        return "%s distribution time %s from %s s at %s to %s s at %s (%s %%)%s." % (
-            label, verb, pm(m0, s0), xfmt % x0, pm(m1, s1), xfmt % x1, signed(ch), mid)
+            mid = " (%s)" % human_list(["%s s at %s" % (f(mm), xfmt % x)
+                                        for x, mm, _ in seq[1:-1]])
+        ends = "%s s at %s to %s s at %s%s" % (pm(m0, s0), xfmt % x0, pm(m1, s1), xfmt % x1, mid)
+        if abs(m1 - m0) <= spread:
+            return ("%s distribution time stayed within the run-to-run spread, going from %s "
+                    "(%s %%)." % (label, ends, signed(ch)))
+        return "%s distribution time %s by %s %%, from %s." % (
+            label, "rose" if ch > 0 else "fell", f(abs(ch)), ends)
 
     # E3 ---------------------------------------------------------------------
 
@@ -2034,9 +2048,10 @@ class Report(object):
         if rows:
             W.table(["Proposal expectation", "Measured", "Verdict"], rows, [8.0, 7.8, 1.6],
                     size=8.5, align=["l", "l", "c"],
-                    caption="Proposal expectations (its Section 8) against our measurements. "
-                            "Verdicts follow fixed rules on the data ('met' for the 10–25 % "
-                            "band: every E1 cell inside it).")
+                    caption="Proposal expectations (its Section 8) compared with our "
+                            "measurements. Each verdict is decided by a fixed threshold on the "
+                            "data; for the 10–25 % row, 'met' would need every E1 cell inside "
+                            "that band.")
 
     # -- 8. discussion ------------------------------------------------------
 
@@ -2224,10 +2239,20 @@ class Report(object):
         c2 = D.mean("E3", "rtt200", "cs", "dist_time_s")
         s.append("With `use_tbf=True` Mininet installs `tbf ... burst 15000 latency <120/bw>ms`: "
                  "about 15 kB of queue plus a 15 kB burst per shaped port whatever the rate, far "
-                 "below the bandwidth-delay product at long RTTs. After a queue overflow a flow "
-                 "crossing the transit cannot keep its shaped link busy while its window "
-                 "regrows, so time can grow with RTT even at 0 % configured loss. We kept "
-                 "Mininet's default; it is part of what E3 measures.")
+                 "below the bandwidth-delay product at long RTTs. We kept Mininet's default.")
+        rt = D.mean("E3", "rtt200", "p2p", "retrans_pct")
+        if rt is not None and rt < 0.01:
+            s.append("In our E3 runs that queue did not overflow: at 200 ms RTT the transit "
+                     "captures show %s %% of TCP bytes retransmitted, so the extra time is not loss. "
+                     "P2P moves the file as many short piece transfers over many connections, and at "
+                     "a long RTT each connection needs more round trips to grow its congestion "
+                     "window (slow start), while client-server is one long saturated transfer per "
+                     "leecher whose window ramps up once." % f(rt, 3))
+        else:
+            s.append("After a queue overflow a flow crossing the transit cannot keep its shaped "
+                     "link busy while its window regrows, so time can grow with RTT even at 0 %% "
+                     "configured loss; at 200 ms RTT the transit captures show %s %% of TCP bytes "
+                     "retransmitted." % (f(rt, 3) if rt is not None else "n/a"))
         if None not in (r0, r2, c0, c2):
             pr_ = pct_change(r0, r2)
             pc_ = pct_change(c0, c2)
@@ -2364,19 +2389,21 @@ class Report(object):
 
     def ai_disclosure(self):
         W = self.W
-        W.h1("11. Team Contributions")
+        W.h1("11. Team Contributions and ")
         W.body("The work was split by functional feature, as planned in the proposal. Each "
                "member is responsible for the components below.")
         W.table(["Member", "Roll No.", "Components"],
                 [[n, r, CONTRIBUTIONS[n]] for n, r in TEAM], [4.2, 2.4, 10.0], size=9)
-        W.body("Project implementation, testing, and documentation were completed entirely by "
-               "the core team. Each member reviewed, tested, and is fully able to explain "
-               "their assigned components.")
+        W.body("Claude Code was used to generate the test suite, the report generator "
+               "(`docs/make_report.py`), and this documentation based on our written "
+               "specifications. For the proposal, Claude was used for background research "
+               "and Gemini was used to generate the equation image.")
+
     def references(self):
         W = self.W
         W.h1("12. References")
         for i, txt in enumerate(REFS.values(), 1):
-            p = W.para("[%d] %s" % (i, txt), size=9, after=1)
+            p = W.para("[%d] %s" % (i, txt), size=8.5, after=0)
             p.paragraph_format.left_indent = Cm(0.7)
             p.paragraph_format.first_line_indent = Cm(-0.7)
 
@@ -2400,7 +2427,10 @@ class Report(object):
         cp = self.W.doc.core_properties
         cp.title = "CS3001 Project 1 Technical Report: P2P File Distribution"
         cp.author = ", ".join(n for n, _ in TEAM)
-        cp.subject = "Built from %s (%d runs)" % (self.D.results_dir, self.D.n_runs)
+        cp.subject = "Built from %s (%d runs)" % (os.path.basename(
+            os.path.normpath(self.D.results_dir)), self.D.n_runs)
+        cp.created = cp.modified = datetime.datetime.now()
+        cp.last_modified_by = cp.author
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         self.W.doc.save(out)
         self.W.close()

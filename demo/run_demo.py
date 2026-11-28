@@ -36,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import time
+import traceback
 from typing import Dict, List, Optional, Sequence
 
 from common.addressing import (CS_PORT, LEECHERS, LEECHER_ORDER, PEER_PORT, SEED, TRACKER,
@@ -633,7 +634,10 @@ def main(argv=None):
                                                os.cpu_count()))
 
         if args.step:
-            input("\n[--step] press Enter to run step 1 ... ")
+            try:
+                input("\n[--step] press Enter to run step 1 ... ")
+            except EOFError:
+                pass
         banner(1, "Build the topology and show routing evidence", [
             "2 routers, 3 LANs, tbf caps (leecher up 5 / down 100, seed up 20 Mbit/s),",
             "transit r1-eth2 <-> r2-eth1 netem rate 100mbit, no delay, no loss.",
@@ -653,7 +657,10 @@ def main(argv=None):
         evidence.collect_routing(net, os.path.join(run_dir, "evidence"))
 
         if args.step:
-            input("\n[--step] press Enter to run step 2 ... ")
+            try:
+                input("\n[--step] press Enter to run step 2 ... ")
+            except EOFError:
+                pass
         manifest_path = os.path.join(run_dir, "file50.manifest.json")
         banner(2, "Create the manifest and show it", [
             "python3 -m common.manifest create data/file50.bin -o %s"
@@ -700,6 +707,11 @@ def main(argv=None):
                   and r.get("corrupt_outputs") == 0 and r.get("churn_ok")
                   and r.get("sha_mismatches") == 0 and r.get("cs_ok") and r.get("step4_ok"))
         return 0 if passed else 1
+    except Exception:
+        # Print into the transcript (stdout is the Tee here), not only to stderr.
+        print("\nDEMO STOPPED by an error; cleaning up. Rerun after `sudo mn -c`.")
+        traceback.print_exc(file=sys.stdout)
+        return 1
     finally:
         if demo is not None:
             rx.stop_procs([p for p in demo.procs if p.name != "tracker"])

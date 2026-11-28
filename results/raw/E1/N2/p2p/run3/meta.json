@@ -1,0 +1,77 @@
+{
+ "cond_id": "N2",
+ "cpu_count": 12,
+ "d_min_mbps": 100,
+ "delay_ms": 0,
+ "dist_time_s": 39.586,
+ "end_time": 1792322421.9316702,
+ "error": null,
+ "errors": [],
+ "exp": "E1",
+ "file_sha256": "d4aa229f98490d72f3ca2ffbbb996401c5280f958bcbb8513bcc283ee308e1b0",
+ "file_size": 52428800,
+ "harness_elapsed_s": 46.54,
+ "harness_version": "1.0",
+ "info_hash": "282f4d13a12a1ee5912ad64e8848002a37c91b020af30c3edb6bf3bb75ae7369",
+ "kernel": "6.6.87.2-microsoft-standard-WSL2",
+ "launch_spread_s": 0.0008,
+ "leecher_linger": 0,
+ "leecher_linger_note": "p2p leechers run with --linger 0: each keeps seeding after it completes until the run ends (BitTorrent behaviour; the textbook bound assumes every peer uploads throughout)",
+ "leechers": {
+  "p1": "10.0.1.101",
+  "p6": "10.0.2.101"
+ },
+ "load_avg_end": [
+  0.50439453125,
+  0.83056640625,
+  0.59765625
+ ],
+ "load_avg_start": [
+  0.9853515625,
+  0.95166015625,
+  0.625
+ ],
+ "loss_pct": 0,
+ "mode": "p2p",
+ "n": 2,
+ "n_complete": 2,
+ "n_ok": 2,
+ "outputs_sha_ok": {
+  "p1": true,
+  "p6": true
+ },
+ "peer_options": {
+  "max_conns": 4,
+  "max_incoming": 20,
+  "pipeline": 5,
+  "request_timeout": 15
+ },
+ "piece_size": 262144,
+ "python_version": "3.12.3",
+ "rng_seed": 1385679215,
+ "run": 3,
+ "seed_ip": "10.0.1.20",
+ "start_time": 1792322381.2651803,
+ "status": "ok",
+ "tcpdump": {
+  "captured": 16,
+  "dropped_by_kernel": 0,
+  "exit_code": 0,
+  "received_by_filter": 16
+ },
+ "timeout_s": 900.0,
+ "transit_bytes_after": {
+  "rx": 906,
+  "tx": 726
+ },
+ "transit_bytes_before": {
+  "rx": 90,
+  "tx": 90
+ },
+ "transit_iface": "r1-eth2",
+ "transit_rate_mbps": 100,
+ "u_i_mbps": 5,
+ "u_s_mbps": 20,
+ "x_label": "N",
+ "x_value": 2
+}

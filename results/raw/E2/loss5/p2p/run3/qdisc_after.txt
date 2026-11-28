@@ -1,0 +1,8 @@
+=== r1 r1-eth2: tc -s qdisc show dev r1-eth2 (time.time()=1792327652.656) ===
+qdisc netem 8057: root refcnt 13 limit 10000 delay 10ms loss 5% rate 100Mbit
+ Sent 72911591 bytes 54670 pkt (dropped 1847, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+=== r2 r2-eth1: tc -s qdisc show dev r2-eth1 (time.time()=1792327652.656) ===
+qdisc netem 8058: root refcnt 13 limit 10000 delay 10ms loss 5% rate 100Mbit
+ Sent 33035040 bytes 42062 pkt (dropped 1779, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
