@@ -44,6 +44,7 @@ a scripted live demo and a test suite that runs without Mininet.
 | Path | What it is |
 | --- | --- |
 | `Makefile` | The user-facing commands (`make help` lists them) |
+| `start.sh`, `start_swarm.py` | One command to start the swarm and watch it (`sudo bash start.sh`), see [Quick start](#quick-start-one-command-per-step) |
 | `requirements.txt` | Python packages (flask, matplotlib, numpy, pandas, pytest) |
 | `scripts/make_testfile.sh` | Creates the deterministic 50 MiB test file `data/file50.bin` |
 | `common/protocol.py` | Peer wire frame codec and message types |
@@ -191,6 +192,7 @@ Run everything from the repository root. Targets marked root call `sudo` themsel
 | `make manifest` | no | `testfile`, then `python3 -m common.manifest create data/file50.bin -o data/file50.manifest.json` | `data/file50.manifest.json` (200 pieces of 262,144 bytes) |
 | `make test` | no | `python3 -m pytest -q tests`: unit tests, tracker tests, a real tracker + seed + 3 leechers swarm on 127.0.0.1 with a corrupt-peer ban case and a seed-leaves case, baseline tests, dissector tests (skipped without tshark). About 45 s here; 346 tests on Python 3.12. | test report |
 | `make topo` | yes | `sudo python3 -m topo.topo --n 16`: builds the topology, prints a summary, opens the Mininet CLI. `make topo N=8` for fewer leechers. | interactive `mininet>`  |
+| `sudo bash start.sh` | yes | Starts the whole system in one go and shows it working. It builds the topology and prints the routes and a ping across both routers. It starts the tracker, the seed and N leechers (default 4) and prints a progress table every 2 s, then checks every downloaded file's SHA-256. Finally it opens `mininet>` with the swarm still running. Options: `--n 8` for more leechers; `--cs` to also run the client-server baseline and print the speed-up; `--loss 5 --delay 10` to impair the transit link; `--no-cli` to exit at the end. | progress tables, then interactive `mininet>`; logs in `/tmp/p2p-start/<time>/` |
 | `make demo` | yes | `testfile`, then the 8-step live demo (see [Live proof of concept](#live-proof-of-concept)). About 7 minutes in our last run. | `results/demo/demo_<timestamp>.log` and `results/demo/demo_<timestamp>/` |
 | `make experiments` | yes | `manifest`, then `run_experiment --exp all --runs 3 --out results/ --resume`: the full 60-run matrix. About 2.5 hours (see [Expected runtime](#expected-runtime)). `RUNS=1` for a quick pass. | `results/raw/<exp>/<cond>/<mode>/run<k>/` |
 | `make analyze` | no | `python3 -m experiments.analyze --results results` | `results/results.csv`, `results/summary.csv`, `results/summary_table.md` |
